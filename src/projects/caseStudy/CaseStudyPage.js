@@ -197,6 +197,84 @@ function Prose({ lead, body }) {
   );
 }
 
+/* A still that opens larger when selected: the film itself when `video` is set,
+   otherwise the still. Closes on Escape, the close button or a click on the backdrop. */
+function ExpandableMedia({ block }) {
+  const [open, setOpen] = useState(false);
+  const triggerRef = useRef(null);
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const trigger = triggerRef.current;
+    const onKey = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKey);
+    closeRef.current?.focus();
+    return () => {
+      document.body.style.overflow = overflow;
+      document.removeEventListener("keydown", onKey);
+      trigger?.focus();
+    };
+  }, [open]);
+
+  return (
+    <figure className="cs-media">
+      <button
+        ref={triggerRef}
+        type="button"
+        className="cs-expand-trigger"
+        onClick={() => setOpen(true)}
+        aria-label={`${block.video ? "Play" : "Enlarge"}: ${block.alt || "media"}`}
+      >
+        <img src={block.src} alt={block.alt || ""} />
+        {block.video && <span className="cs-expand-play" aria-hidden="true" />}
+      </button>
+      {block.caption && (
+        <figcaption className="cs-media-caption">
+          <Rich value={block.caption} />
+        </figcaption>
+      )}
+      {open && (
+        <div
+          className="cs-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={block.alt || "Media"}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setOpen(false);
+          }}
+        >
+          <button
+            ref={closeRef}
+            type="button"
+            className="cs-lightbox-close"
+            onClick={() => setOpen(false)}
+            aria-label="Close"
+          >
+            ×
+          </button>
+          <div className="cs-lightbox-body">
+            {block.video ? (
+              <video src={block.video} poster={block.src} controls autoPlay playsInline />
+            ) : (
+              <img src={block.src} alt={block.alt || ""} />
+            )}
+            {block.caption && (
+              <p className="cs-lightbox-caption">
+                <Rich value={block.caption} />
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+    </figure>
+  );
+}
+
 /* One branch per Figma `Sections` variant, plus the media/grid blocks the case
    studies share. Anything else falls through to the project's `custom` registry. */
 function Block({ block, custom }) {
@@ -262,6 +340,7 @@ function Block({ block, custom }) {
       return <p className="cs-product-header">{block.title}</p>;
 
     case "media":
+      if (block.expand) return <ExpandableMedia block={block} />;
       return (
         <figure className="cs-media">
           {/* Every video shares one container: the dark ground with 32px padding,

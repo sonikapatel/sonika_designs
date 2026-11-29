@@ -671,6 +671,11 @@ body.home-bg::before {
   margin: 0;
 }
 
+/* A landscape film among the portrait reels takes the full row. */
+.ig-post--wide {
+  grid-column: 1 / -1;
+}
+
 .ig-post img,
 .ig-post video {
   display: block;
