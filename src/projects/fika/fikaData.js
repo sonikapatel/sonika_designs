@@ -125,6 +125,17 @@ export const FIKA_BLOCKS = [
   },
   {
     variant: "media",
+    expand: true,
+    src: "/images/fika/islandlensmedia-ad.jpg",
+    alt: "Still from the Fika ad: a person walking down a sunny street, looking at their phone",
+    caption: [
+      { text: "The Fika ad, co-directed with " },
+      { text: "@islandlensmedia", url: "https://www.instagram.com/islandlensmedia/" },
+      { text: "." },
+    ],
+  },
+  {
+    variant: "media",
     src: "/images/fika/fika_style_guide.jpg",
     alt: "Fika brand guidelines: tagline, logo, color palette, typography, textures, photography style and illustrations",
     bare: true,
