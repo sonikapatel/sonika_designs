@@ -501,6 +501,13 @@ const CARDS = {
       /* Clicking the card opens reels from @fikacreatives.co, played through
          Instagram's own embed. */
       posts: [
+        /* The ad is a 16:9 film hosted here, so it runs across both columns. */
+        {
+          src: "/images/fika/islandlensmedia-ad.mp4",
+          poster: "/images/fika/islandlensmedia-ad.jpg",
+          caption: "The Fika ad, co-directed with @islandlensmedia",
+          wide: true,
+        },
         { reel: "DX7pBBsS6z0", caption: "Brand video: Fika is not a cafe" },
         { reel: "DW64Ks0jxsc", caption: "How to Fika in 3 simple steps" },
         { reel: "DWRs8rOE-Xq", caption: "Can AI replace creativity?" },
@@ -968,7 +975,7 @@ function BrandCard({ image, name, description, industry, frame, panels, panelFil
           {posts && (
             <div className="ig-grid">
               {posts.map((post) => (
-                <figure key={post.src || post.reel} className="ig-post">
+                <figure key={post.src || post.reel} className={post.wide ? "ig-post ig-post--wide" : "ig-post"}>
                   {post.reel ? (
                     <div className="ig-reel-frame">
                       <iframe

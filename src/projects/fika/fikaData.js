@@ -127,6 +127,7 @@ export const FIKA_BLOCKS = [
     variant: "media",
     expand: true,
     src: "/images/fika/islandlensmedia-ad.jpg",
+    video: "/images/fika/islandlensmedia-ad.mp4",
     alt: "Still from the Fika ad: a person walking down a sunny street, looking at their phone",
     caption: [
       { text: "The Fika ad, co-directed with " },
