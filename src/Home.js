@@ -404,13 +404,18 @@ const CARDS = {
       description: "Modernizing legacy credit union software",
       result: "Navigation time cut 28%",
       industry: "Financial",
-      image: "/images/Springboard.png",
+      /* Springboard.png with the app window's rounded top-left corner squared off,
+         so no dark backdrop shows in the corner of the window. */
+      image: "/images/Springboard-card.png",
       /* The app window (468,138 / 1077×657), running off the right edge. */
       screen: [2070, 795, 468, 138, 1077, 657],
       ground: tone("#D0497A", "#B5325F", "#94234B"),
       /* Co-op Solutions is now Velera, so the tile carries Velera's logo. */
       logo: { src: "/images/logos/velera-wordmark-white.png", aspect: 3.67 },
       bleed: true,
+      /* This tile keeps the earlier look: the screen in an inset window on the
+         colour ground, under Velera's logo. */
+      inset: true,
       slug: "coop",
       domains: ["Fintech", "Enterprise"],
       fullWidth: true,
@@ -778,6 +783,7 @@ export default function Home() {
                       brandName={card.brandName}
                       fit={card.fit}
                       bleed={card.bleed}
+                      inset={card.inset}
                     />
                   ))
             ) : (
@@ -1016,8 +1022,8 @@ function BrandCard({ image, name, description, industry, frame, panels, panelFil
   );
 }
 
-/* Every product screen sits the same distance from the tile's edge: SCREEN_INSET
-   of the tile on all four sides (the Brands tiles use the same 8%).
+/* Every product screen spans its whole tile, edge to edge: SCREEN_INSET is the gap
+   between the screen and the tile's edge, now none (the Brands tiles keep their 8%).
    - `screen` [stillW, stillH, x, y, w, h]: the app window's box in the still. The
      window is cropped to a square at the inset and laid on `ground`; `focus`
      (0–1) slides the crop along the screen's longer side. Clips and layers are
@@ -1027,14 +1033,38 @@ function BrandCard({ image, name, description, industry, frame, panels, panelFil
    - `bleed`: enterprise screens keep the inset on the top, left and bottom and
      run off the right edge, so more of the wide app shows.
    Without either, the still fills the tile's height as before (`crop`). */
-const SCREEN_INSET = 0.08;
-/* Tiles on a colour ground carry the project's logo in white along the top, so their
-   screen starts lower: BRAND_TOP of the tile from the top edge, not the inset. */
-const BRAND_TOP = 0.2;
+const SCREEN_INSET = 0;
+/* Screens fill the tile, so they start at its top edge. */
+const BRAND_TOP = 0;
 
-function Framing({ screen, focus = 0, ground, fit, crop, bleed, brand, children }) {
+/* A tile with `inset` keeps the earlier framing: the window sits INSET_GAP from the
+   tile's edges and starts INSET_TOP down, under the project's logo. */
+const INSET_GAP = 0.08;
+const INSET_TOP = 0.2;
+
+function Framing({ screen, focus = 0, ground, fit, crop, bleed, brand, inset, children }) {
   const top = brand ? BRAND_TOP : SCREEN_INSET;
   const windowStyle = brand ? { top: `${BRAND_TOP * 100}%` } : undefined;
+  if (screen && bleed && inset) {
+    /* Inset top, left and bottom; the screen runs off the tile's right edge. */
+    const [stillW, stillH, x, y, , h] = screen;
+    const tall = 1 - INSET_TOP - INSET_GAP;
+    const wide = 1 - INSET_GAP;
+    const pctX = (n) => `${(n / h) * (tall / wide) * 100}%`;
+    const pctY = (n) => `${(n / h) * 100}%`;
+    return (
+      <div className="home-card-ground" style={{ background: ground }}>
+        <div className="home-card-window home-card-window--inset" style={{ top: `${INSET_TOP * 100}%` }}>
+          <div
+            className="home-card-frame"
+            style={{ width: pctX(stillW), height: pctY(stillH), left: pctX(-x), top: pctY(-y) }}
+          >
+            {children}
+          </div>
+        </div>
+      </div>
+    );
+  }
   if (screen && bleed) {
     /* Inset top, left and bottom; the screen runs off the tile's right edge. The
        screen's height fills the window. */
@@ -1111,7 +1141,7 @@ function Framing({ screen, focus = 0, ground, fit, crop, bleed, brand, children 
    autoplay as before; readers who ask for less motion keep the still. */
 const prefersStill = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function ProjectCard({ company, description, result, industry, accent, image, video, layer, house, noMotion, slug, fullWidth, crop, scene, screen, focus, ground, fit, bleed, logo, brandName }) {
+function ProjectCard({ company, description, result, industry, accent, image, video, layer, house, noMotion, slug, fullWidth, crop, scene, screen, focus, ground, fit, bleed, inset, logo, brandName }) {
   const ref = useFadeIn();
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
@@ -1141,8 +1171,9 @@ function ProjectCard({ company, description, result, industry, accent, image, vi
   /* A quiet tile with the copy underneath it: the description on the left, the
      project name and industry as small tags on the right (.home-card-* in
      index.css). The caption names the project, so the still's alt stays empty. */
-  // Tiles on a colour ground (see `tone`) carry the project's logo along the top.
-  const brand = Boolean(ground) || scene === "coach-bo";
+  // Screens span the whole tile, so those tiles have no room for a logo band along
+  // the top; a tile with `inset` keeps its logo above the window.
+  const brand = Boolean(inset);
 
   const tile = (
     <div className={video || noMotion ? "home-card-tile" : "home-card-tile home-card-tile--still"}>
@@ -1153,7 +1184,7 @@ function ProjectCard({ company, description, result, industry, accent, image, vi
       {scene === "coach-bo" ? (
         <CoachBoCard />
       ) : (
-      <Framing screen={screen} focus={focus} ground={ground} fit={fit} crop={crop} bleed={bleed} brand={brand}>
+      <Framing screen={screen} focus={focus} ground={ground} fit={fit} crop={crop} bleed={bleed} brand={brand && !inset} inset={inset}>
       <img
         src={image}
         alt=""

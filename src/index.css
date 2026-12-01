@@ -1012,8 +1012,8 @@ code {
   max-width: none;
 }
 
-/* Product screens sit in a window inset 8% from every edge of the tile (see
-   Framing in Home.js), so the gap between screen and ground matches on every card. */
+/* Product screens span the whole tile (see Framing in Home.js); the tile's own
+   rounded corners clip them. */
 .home-card-ground {
   position: absolute;
   inset: 0;
@@ -1021,16 +1021,17 @@ code {
 
 .home-card-window {
   position: absolute;
-  inset: 8%;
-  border-radius: 8px;
+  inset: 0;
   overflow: hidden;
-  box-shadow: 0 18px 44px rgba(15, 20, 34, 0.25);
 }
 
-/* Enterprise screens run off the right edge instead of stopping at the inset. */
-.home-card-window--bleed {
+/* A tile that keeps the earlier framing: the window inset 8% on its colour ground,
+   running off the right edge (see `inset` in Home.js). */
+.home-card-window--inset {
+  inset: 8%;
   right: 0;
   border-radius: 8px 0 0 8px;
+  box-shadow: 0 18px 44px rgba(15, 20, 34, 0.25);
 }
 
 .home-card-frame {
