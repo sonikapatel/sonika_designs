@@ -404,7 +404,9 @@ const CARDS = {
       description: "Modernizing legacy credit union software",
       result: "Navigation time cut 28%",
       industry: "Financial",
-      image: "/images/Springboard.png",
+      /* Springboard.png with the app window's rounded top-left corner squared off,
+         so no dark backdrop shows in the corner of the window. */
+      image: "/images/Springboard-card.png",
       /* The app window (468,138 / 1077×657), running off the right edge. */
       screen: [2070, 795, 468, 138, 1077, 657],
       ground: tone("#D0497A", "#B5325F", "#94234B"),
