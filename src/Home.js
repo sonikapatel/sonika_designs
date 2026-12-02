@@ -417,25 +417,6 @@ const CARDS = {
       domains: ["Fintech", "Enterprise"],
       fullWidth: true,
     },
-    {
-      company: "PartsTech",
-      description: "Helping upgraded repair shops discover the tire features they paid for",
-      industry: "Automotive",
-      bg: "#121D45",
-      /* The tire search with the out-the-door pricing beacon open, on PartsTech's
-         navy at the Co-op card's 2070×795. The screen runs off the bottom edge. */
-      image: "/images/partstech/partstech-card.jpg",
-      /* The app window (334,110 / 1399×685), running off the right edge. */
-      screen: [2070, 795, 334, 110, 1399, 685],
-      ground: tone("#3B7BF2", "#1F5BD8", "#1848B0"),
-      bleed: true,
-      /* PartsTech's own logo file with its "An OEC company" line removed, as in the
-         version supplied for this card. */
-      logo: { src: "/images/logos/partstech-wordmark-white.svg", aspect: 4.23 },
-      slug: "partstech",
-      domains: ["Enterprise"],
-      fullWidth: true,
-    },
   ],
   /* Self-initiated concepts and prototypes. */
   Playground: [
