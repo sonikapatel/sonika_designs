@@ -507,6 +507,8 @@ const CARDS = {
       panels: [[1720, 0, 460, 820], [2204, 4, 460, 816]],
       /* Clicking the card opens the Instagram posts and event visuals. */
       posts: [
+        { src: "/images/bib/bib-logo.jpg", caption: "Logo", alt: "Beauty in Balance logo: a script B and a serif B in gold foil on cream paper" },
+        { src: "/images/bib/bib-logo-bottle.jpg", caption: "Logo on a water bottle", alt: "The BB monogram embossed on a rose gold water bottle beside a yoga mat" },
         { src: "/images/bib/bib-website.mp4", poster: "/images/bib/bib-website-poster.jpg", caption: "Website" },
         { src: "/images/bib/bib-brand-intro.jpg", caption: "Brand intro post", alt: "Beauty in Balance intro post: career, community, wellness" },
         { src: "/images/bib/bib-brand-video.mp4", poster: "/images/bib/bib-brand-video-poster.jpg", caption: "Brand video" },
