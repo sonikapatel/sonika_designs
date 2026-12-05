@@ -107,6 +107,8 @@ export const ROLLOUT_BLOCKS = [
         comment:
           "The onboarding prototype. Each step has its own section that says what it is for, with in-progress and complete states, and a summary previews progress toward launch.",
         src: "/images/criteria/onboarding-sept4.mov",
+        /* The recording's own shape, so the player has no bars above or below. */
+        ratio: "2746 / 1534",
         poster: "/images/criteria/rollout/onboarding-v1-poster.jpg",
         alt: "A recording of the onboarding prototype: a setup page with one section per step and a summary of progress",
         notes: {
@@ -119,6 +121,8 @@ export const ROLLOUT_BLOCKS = [
         comment:
           "Check-Ins with a rollout plan, as a concept. An HR leader pilots one team against goals they set, watches the results week by week, then approves each wave for the rest of the organization. The figures are sample data.",
         src: "/images/criteria/rollout/rollout-prototype.mp4",
+        /* The recording's own shape, so the player has no bars above or below. */
+        ratio: "16 / 10",
         poster: "/images/criteria/rollout/rollout-prototype-poster.jpg",
         alt: "A recording of the Check-Ins rollout prototype: setting pilot goals, planning the rollout, watching pilot results and approving the first wave",
         notes: {

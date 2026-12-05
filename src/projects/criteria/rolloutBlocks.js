@@ -51,28 +51,16 @@ function Chevron({ flip }) {
   );
 }
 
-/* A short arrow from a label toward the screen it describes. */
-function Arrow({ dir }) {
-  const turn = { right: 0, down: 90, left: 180, up: 270 }[dir];
-  return (
-    <svg className="rb-arrow" width="28" height="12" viewBox="0 0 28 12" style={{ transform: `rotate(${turn}deg)` }} aria-hidden="true">
-      <path d="M1 6h25M21 1.5 26 6l-5 4.5" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 /* One version of the setup on the dark media ground: a version tag, the screenshot or
-   prototype recording, and short labels around it, each with an arrow pointing at the
-   screen. The media is 80% of the card on every slide, so the labels sit above and
-   below it. On narrow screens they become a list under the media. */
+   prototype recording, and short labels set directly against the part of the screen
+   they describe. The media is 80% of the card on every slide, so the labels sit above
+   and below it. On narrow screens they become a list under the media. */
 function VersionCard({ slide }) {
   const { top, left, right, bottom = [] } = slide.notes;
-  const note = (text, where, dir) =>
+  const note = (text, where) =>
     text && (
       <p key={text} className={`rb-shot-note rb-shot-note--${where}`}>
-        {dir === "down" && <span>{text}</span>}
-        <Arrow dir={dir} />
-        {dir === "up" && <span>{text}</span>}
+        {text}
       </p>
     );
   return (
@@ -81,17 +69,17 @@ function VersionCard({ slide }) {
       {/* Labels above the screen: the left one over its left edge, the right one over
           its right edge, and a single one centred. */}
       <div className="rb-shot-row rb-shot-row--top">
-        {note(left, "start", "down")}
-        {note(top, "center", "down")}
-        {note(right, "end", "down")}
+        {note(left, "start")}
+        {note(top, "center")}
+        {note(right, "end")}
       </div>
       {isVideo(slide.src) ? (
-        <video className="rb-shot-image" src={slide.src} poster={slide.poster} controls muted playsInline preload="none" aria-label={slide.alt} />
+        <video className="rb-shot-image" src={slide.src} poster={slide.poster} controls muted playsInline preload="none" aria-label={slide.alt} style={{ aspectRatio: slide.ratio }} />
       ) : (
         <img className="rb-shot-image" src={slide.src} alt={slide.alt} />
       )}
       <div className={`rb-shot-row rb-shot-row--bottom${bottom.length > 1 ? " rb-shot-row--split" : ""}`}>
-        {bottom.map((text) => note(text, "center", "up"))}
+        {bottom.map((text) => note(text, "center"))}
       </div>
     </figure>
   );
