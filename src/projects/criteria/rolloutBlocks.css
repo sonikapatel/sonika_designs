@@ -1,0 +1,220 @@
+/* Core value flow: three boxes rising left to right. */
+.rb-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 80px;
+}
+
+.rb-flow-step {
+  position: relative;
+  flex: 0 1 auto;
+  max-width: 220px;
+  padding: 18px 22px;
+  border-radius: var(--cs-radius);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.5;
+  /* Each box sits one step lower than the next. */
+  margin-bottom: calc((2 - var(--rb-rise)) * 30px);
+}
+
+.rb-flow-step--teal { background: #1f9c9c; }
+.rb-flow-step--red { background: #8f1d22; }
+.rb-flow-step--blue { background: #2a3aa8; }
+
+.rb-flow-link {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 80px;
+  height: 34px;
+  transform: translateY(-80%);
+  color: #202020;
+}
+
+/* "How might we" question. */
+.rb-question .cs-eyebrow {
+  margin-bottom: 12px;
+}
+
+.rb-question-text {
+  margin: 0;
+  max-width: 660px;
+  font-size: 24px;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: #202020;
+}
+
+/* Version carousel: one annotated card per version, scrolled with snap. */
+.rb-versions {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rb-versions-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.rb-versions-track::-webkit-scrollbar {
+  display: none;
+}
+
+.rb-versions-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* The comment under each version, in the same style as a media caption. */
+.rb-versions-comment {
+  margin: 0;
+}
+
+/* One annotated version on the dark media ground. The media is 80% of the card on
+   every slide; the labels sit in rows above and below it, at the same width. */
+.rb-shot {
+  margin: 0;
+  position: relative;
+  background: var(--cs-media-ground);
+  border-radius: 24px;
+  padding: 20px 0 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff;
+}
+
+.rb-shot-tag {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  font-size: 12px;
+}
+
+/* Every screen sits in the same 16:10 box, so stills and recordings line up. */
+.rb-shot-image {
+  display: block;
+  width: 80%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #0d0d0d;
+}
+
+.rb-shot-row {
+  width: 80%;
+  min-height: 64px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.rb-shot-row--top { align-items: flex-end; }
+.rb-shot-row--bottom { align-items: flex-start; }
+
+.rb-shot-row--split {
+  justify-content: space-between;
+  padding: 0 6%;
+}
+
+.rb-shot-note {
+  margin: 0;
+  max-width: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Left and right labels hug the screen's left and right edges. */
+.rb-shot-note--start { margin-right: auto; align-items: flex-start; text-align: left; }
+.rb-shot-note--end { margin-left: auto; align-items: flex-end; text-align: right; }
+
+/* The arrow is drawn sideways and turned, so give it its turned height. */
+.rb-arrow {
+  flex: none;
+  width: 22px;
+  margin: 7px 0;
+  opacity: 0.85;
+}
+
+@media (max-width: 720px) {
+  .rb-flow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .rb-flow-step {
+    max-width: none;
+    margin-bottom: 0;
+  }
+
+  .rb-flow-link {
+    left: 50%;
+    top: 100%;
+    width: 2px;
+    height: 28px;
+    transform: none;
+    background: #202020;
+  }
+
+  .rb-flow-link path { display: none; }
+
+  .rb-question-text { font-size: 20px; }
+
+  .rb-versions-track { gap: 12px; }
+
+  .rb-shot {
+    border-radius: 16px;
+    padding: 44px 16px 20px;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .rb-shot-tag { top: 16px; left: 16px; }
+
+  /* The media leads and the labels read as a plain list under it. */
+  .rb-shot-image { order: -1; width: 100%; }
+
+  .rb-arrow { display: none; }
+
+  .rb-shot-row,
+  .rb-shot-row--split {
+    width: auto;
+    min-height: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 0;
+  }
+
+  .rb-shot-note,
+  .rb-shot-note--start,
+  .rb-shot-note--end {
+    max-width: none;
+    margin: 0;
+    align-items: flex-start;
+    text-align: left;
+    font-size: 12px;
+  }
+}
