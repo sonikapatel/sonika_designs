@@ -384,6 +384,13 @@
   }
 }
 
+/* The board is drawn at a fixed desktop size and scaled to fit, so its header keeps
+   "All time / Current week" to the right of the month at every screen width. */
+.ch .ch-head {
+  flex-direction: row;
+  align-items: center;
+}
+
 /* ── The logged card on the board ── */
 
 .ch-card.is-fresh {

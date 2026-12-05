@@ -29,6 +29,7 @@ export const ROLLOUT_NAV = [
       { id: "manager-research", label: "Manager Research" },
       { id: "ics", label: "For ICs" },
       { id: "timeline", label: "The Timeline Approach" },
+      { id: "design-system", label: "Design System" },
       { id: "outcomes", label: "Outcomes" },
     ],
   },
@@ -254,6 +255,19 @@ export const ROLLOUT_BLOCKS = [
     variant: "check-in-flow",
     caption:
       "From check-in to Career History. Answer Coach Bo’s weekly check-in, where one follow-up asks who helped so they get a shout-out, then follow the project Bo logs onto Friday of the Career History board. Each completed project links straight to its outputs, so contributors can point to their work in conversations about growth.",
+  },
+  /* The design system work, as in the first Criteria case study. */
+  {
+    id: "design-system",
+    variant: "header",
+    eyebrow: "Building a scalable AI-native design system",
+    body: "I leveraged the existing color palette from Prehire to establish semantic tokens for Check-Ins, creating a cohesive visual language that carried seamlessly from Figma into production code.",
+  },
+  {
+    variant: "media",
+    src: "/images/criteria/DSWebsite.png",
+    alt: "The Check-Ins design system documentation site",
+    bare: true,
   },
   {
     id: "outcomes",
