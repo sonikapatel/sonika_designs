@@ -1,4 +1,5 @@
 import { BannerPrototype, FreeFormPrototype, TextOnlyPrototype } from "./explorationPrototypes";
+import { SquareLogo } from "./squareBlocks";
 
 /* Content for the Square case study, rendered through the shared sidebar layout in
    src/projects/caseStudy. Copy is carried over verbatim from the Square entry in
@@ -14,7 +15,12 @@ import { BannerPrototype, FreeFormPrototype, TextOnlyPrototype } from "./explora
 export const SQUARE = {
   slug: "square",
   company: "Square",
-  title: "Square",
+  title: (
+    <span className="sq-title">
+      <SquareLogo />
+      Square
+    </span>
+  ),
   subtitle: "Rethinking credit for small businesses across merchant categories",
   hero: {
     image: "/images/banner_images/Square_Header.png",

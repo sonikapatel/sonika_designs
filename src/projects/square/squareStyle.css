@@ -9,6 +9,20 @@ the shared layout in caseStudy/caseStudy.css. */
   line-height: 0.95;
 }
 
+/* Square's logo mark sits right beside the title, at its cap height. */
+.cs-page[data-project="square"] .sq-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cs-page[data-project="square"] .sq-logo {
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+  color: #231f20;
+}
+
 .cs-page[data-project="square"] .cs-page-subtitle {
   margin-top: 12px;
   max-width: none;

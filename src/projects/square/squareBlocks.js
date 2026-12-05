@@ -90,3 +90,18 @@ export function SquarePrototype({ block }) {
     </figure>
   );
 }
+
+/* Square's logo mark (a rounded square inside a square), drawn to the brand
+   proportions, set beside the page title. */
+export function SquareLogo() {
+  return (
+    <svg className="sq-logo" viewBox="0 0 791 791" aria-hidden="true" focusable="false">
+      <path
+        fillRule="evenodd"
+        fill="currentColor"
+        d="M130 0H661A130 130 0 0 1 791 130V661A130 130 0 0 1 661 791H130A130 130 0 0 1 0 661V130A130 130 0 0 1 130 0ZM184 144A40 40 0 0 0 144 184V607A40 40 0 0 0 184 647H607A40 40 0 0 0 647 607V184A40 40 0 0 0 607 144Z"
+      />
+      <rect x="287" y="287" width="216" height="216" rx="23" fill="currentColor" />
+    </svg>
+  );
+}
