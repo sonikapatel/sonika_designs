@@ -267,10 +267,7 @@ export const ROLLOUT_BLOCKS = [
         { text: "was checked out by 28% of existing Develop users", bold: true },
         { text: " during the four-week rollout." },
       ],
-      [
-        { text: "The work created a scalable onboarding foundation that enabled Criteria to expand Check-Ins to larger organizations.", bold: true },
-        { text: " I left before the remaining post-launch numbers were available." },
-      ],
+      [{ text: "The work created a scalable onboarding foundation that enabled Criteria to expand Check-Ins to larger organizations.", bold: true }],
     ],
   },
 ];

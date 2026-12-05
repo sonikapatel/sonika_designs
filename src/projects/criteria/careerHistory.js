@@ -89,14 +89,23 @@ export function ProjectCard({ project, still, fresh }) {
       animate="shown"
       layout
     >
-      <p className="ch-card-title">{project.title}</p>
+      <p className="ch-card-title">
+        {fresh && <span className="ch-sr">Just logged from your check-in: </span>}
+        {project.title}
+      </p>
       {project.links.map((link) => (
         <p key={link} className="ch-card-link">
+          <span className="ch-sr">Linked work: </span>
           {link}
           <span aria-hidden="true">{"\u00a0"}↗</span>
         </p>
       ))}
-      {project.reviewer && <span className="ch-tag">{project.reviewer}</span>}
+      {project.reviewer && (
+        <span className="ch-tag">
+          <span className="ch-sr">Shout-out to </span>
+          {project.reviewer}
+        </span>
+      )}
     </motion.article>
   );
 }
