@@ -1,0 +1,775 @@
+/* Coded phone prototype of the shipped Plaid linking flow (PlaidPrototype.js).
+   Sizes are in em against a 390pt-wide iPhone screen: 1em is 16pt, so the
+   prototype stays sharp and in proportion at any width. */
+
+/* Square Sans, the typeface of the original Figma prototype: Display for
+   headings and figures, Text for everything else. */
+@font-face { font-family: "Square Sans Text"; src: url("./fonts/SquareSansText-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Square Sans Text"; src: url("./fonts/SquareSansText-Medium.otf") format("opentype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Square Sans Text"; src: url("./fonts/SquareSansText-SemiBold.otf") format("opentype"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "Square Sans Display"; src: url("./fonts/SquareSansDisplay-Medium.otf") format("opentype"); font-weight: 400 700; font-display: swap; }
+
+.pp {
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pp-phone {
+  width: min(300px, 76vw);
+  padding: 9px;
+  border-radius: 48px;
+  background: #121212;
+  box-shadow: inset 0 0 0 1.5px #3a3a3a, 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+.pp-screen {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 390 / 844;
+  border-radius: 40px;
+  background: #fafafa;
+  font-family: "Square Sans Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: #1a1a1a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 1em = 16pt on a 390pt screen. */
+.pp-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-size: calc(100cqw / 24.375);
+  background: #fafafa;
+}
+
+.pp-scroll {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 3.1em 1.375em 2.5em;
+  transition: transform 900ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.pp p,
+.pp h4 {
+  margin: 0;
+}
+
+.pp-island {
+  position: absolute;
+  top: 2.4%;
+  left: 50%;
+  width: 31%;
+  height: 4.2%;
+  border-radius: 999px;
+  background: #000;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.pp-home {
+  position: absolute;
+  bottom: 1%;
+  left: 50%;
+  width: 35%;
+  height: 0.6%;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.75);
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+/* ── Screen transitions: push and pop like a native stack, Plaid as a sheet ── */
+
+.pp-in-push { animation: pp-from-right 460ms cubic-bezier(0.32, 0.72, 0, 1) both; z-index: 2; }
+.pp-out-push { animation: pp-to-left 460ms cubic-bezier(0.32, 0.72, 0, 1) both; z-index: 1; }
+.pp-in-pop { animation: pp-from-left 460ms cubic-bezier(0.32, 0.72, 0, 1) both; z-index: 1; }
+.pp-out-pop { animation: pp-to-right 460ms cubic-bezier(0.32, 0.72, 0, 1) both; z-index: 2; }
+.pp-in-up { animation: pp-from-bottom 460ms cubic-bezier(0.32, 0.72, 0, 1) both; z-index: 2; }
+.pp-out-up { z-index: 1; }
+.pp-in-down { z-index: 1; }
+.pp-out-down { animation: pp-to-bottom 460ms cubic-bezier(0.32, 0.72, 0, 1) both; z-index: 2; }
+
+@keyframes pp-from-right { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes pp-to-left { from { transform: none; filter: none; } to { transform: translateX(-28%); filter: brightness(0.94); } }
+@keyframes pp-from-left { from { transform: translateX(-28%); filter: brightness(0.94); } to { transform: none; filter: none; } }
+@keyframes pp-to-right { from { transform: none; } to { transform: translateX(100%); } }
+@keyframes pp-from-bottom { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes pp-to-bottom { from { transform: none; } to { transform: translateY(100%); } }
+
+/* ── Tap ripple ── */
+
+.pp-ripple {
+  position: absolute;
+  width: 14%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(60, 60, 67, 0.28);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7);
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0;
+  z-index: 6;
+  animation: pp-ripple 620ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes pp-ripple {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  18% { opacity: 1; transform: translate(-50%, -50%) scale(0.75); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.35); }
+}
+
+.pp [data-tap] {
+  transition: transform 140ms ease, filter 140ms ease, background-color 140ms ease;
+}
+
+.pp [data-tap].is-pressed {
+  transform: scale(0.97);
+  filter: brightness(0.92);
+}
+
+/* ── Building blocks ── */
+
+.pp-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 2.5em;
+  margin-bottom: 1.6em;
+}
+
+.pp-iconbtn {
+  display: grid;
+  place-items: center;
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: 0.375em;
+  background: #f0f0f0;
+}
+
+.pp-iconbtn--plain {
+  background: none;
+}
+
+.pp-iconbtn svg {
+  width: 1.3em;
+  height: 1.3em;
+}
+
+.pp-title {
+  margin-bottom: 0.75em !important;
+  font-size: 1.5em;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.pp-title--lg {
+  margin: 1.1em 0 1.3em !important;
+  font-size: 1.85em;
+  line-height: 1.2;
+}
+
+.pp-p {
+  font-size: 0.95em;
+  line-height: 1.6;
+  color: #6b6b6b;
+}
+
+.pp-p--dark {
+  color: #1a1a1a;
+}
+
+.pp-label {
+  font-size: 1.1em;
+  font-weight: 500;
+  margin-bottom: 0.5em !important;
+}
+
+.pp-range {
+  font-size: 1.75em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.7em !important;
+}
+
+.pp-eligible {
+  margin-top: 1.4em !important;
+  font-size: 1em;
+}
+
+.pp-big {
+  font-size: 3.05em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 0.4em !important;
+}
+
+.pp-card {
+  margin-bottom: 1em;
+  padding: 1.5em 1.5em 1.6em;
+  border-radius: 0.375em;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.03);
+}
+
+.pp-card--outline {
+  margin-top: 1.3em;
+  box-shadow: 0 0 0 1px #dcdcdc;
+}
+
+.pp-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.7em;
+}
+
+.pp-h3 {
+  font-size: 1.45em;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.pp-card--outline .pp-h3 {
+  font-size: 1.15em;
+}
+
+.pp-new {
+  padding: 0.3em 0.75em;
+  border-radius: 999px;
+  background: #e5f0ff;
+  color: #006aff;
+  font-size: 0.8em;
+}
+
+.pp-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3em;
+  margin-top: 1.4em;
+  border-radius: 0.25em;
+  background: #006aff;
+  color: #fff;
+  font-size: 1em;
+}
+
+.pp-btn--black {
+  height: 3.6em;
+  background: #111;
+  font-size: 1.2em;
+  margin-top: 0.9em;
+}
+
+.pp-textlink {
+  margin-top: 1em !important;
+  text-align: center;
+  color: #006aff;
+  font-size: 1em;
+}
+
+.pp-blue {
+  color: #006aff;
+}
+
+.pp-footer {
+  position: absolute;
+  left: 1.375em;
+  right: 1.375em;
+  bottom: 2.2em;
+}
+
+.pp-footer--rule {
+  left: 0;
+  right: 0;
+  padding: 1em 1.6em 0.6em;
+  border-top: 1px solid #ececec;
+}
+
+.pp-fine {
+  font-size: 0.8em;
+  line-height: 1.55;
+  color: #8a8a8a;
+  margin-top: 1.4em !important;
+}
+
+.pp-fine--center {
+  text-align: center;
+  margin-top: 0 !important;
+}
+
+.pp-footer .pp-fine--center + .pp-btn {
+  margin-top: 0.8em;
+}
+
+.pp-card .pp-fine--center {
+  margin-top: 1em !important;
+}
+
+/* Hub rows */
+.pp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+  padding: 1.2em 0;
+  border-bottom: 1px solid #ececec;
+}
+
+.pp-row:last-of-type {
+  border-bottom: 0;
+}
+
+.pp-row-title {
+  font-size: 1.05em;
+  margin-bottom: 0.3em !important;
+}
+
+.pp-row-title.is-done {
+  color: #1a7f37;
+}
+
+.pp-row-sub {
+  font-size: 0.88em;
+  line-height: 1.6;
+  color: #6b6b6b;
+}
+
+.pp-chev svg {
+  width: 1.2em;
+  height: 1.2em;
+  color: #9a9a9a;
+}
+
+.pp-ok svg {
+  display: block;
+  width: 1.65em;
+  height: 1.65em;
+  color: #1a9e3f;
+}
+
+/* Bank count */
+.pp-chips {
+  display: flex;
+  gap: 0.55em;
+  margin: 1.4em 0 2.1em;
+}
+
+.pp-chip {
+  display: grid;
+  place-items: center;
+  width: 2.6em;
+  height: 2.6em;
+  border-radius: 0.3em;
+  background: #efefef;
+  font-size: 1.1em;
+}
+
+.pp-chip.is-on {
+  background: #006aff;
+  color: #fff;
+}
+
+.pp-tile {
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+  margin-bottom: 1em;
+}
+
+.pp-tile-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 3.4em;
+  height: 3.4em;
+  border-radius: 0.3em;
+  background: #efefef;
+}
+
+.pp-tile-icon svg {
+  width: 1.7em;
+  height: 1.7em;
+}
+
+.pp-tile p {
+  font-size: 1.02em;
+  line-height: 1.45;
+}
+
+.pp-tile p.is-strong {
+  font-weight: 600;
+  font-size: 0.98em;
+}
+
+/* Plaid sheet */
+.pp-logos {
+  display: flex;
+  justify-content: center;
+  margin: 1em 0 1.6em;
+}
+
+.pp-logo {
+  position: relative;
+  width: 3.3em;
+  height: 3.3em;
+  border-radius: 50%;
+  background: #111;
+  box-shadow: 0 0 0 0.18em #fafafa;
+}
+
+.pp-logo + .pp-logo {
+  margin-left: -0.4em;
+}
+
+/* Square's mark: a rounded square with a square inside. */
+.pp-logo--square::after {
+  content: "";
+  position: absolute;
+  inset: 30%;
+  border: 0.22em solid #fff;
+  border-radius: 0.2em;
+  box-sizing: border-box;
+}
+
+/* Plaid's mark, a tilted grid. */
+.pp-logo--plaid::after {
+  content: "";
+  position: absolute;
+  inset: 28%;
+  background:
+    repeating-linear-gradient(45deg, #fff 0 0.14em, transparent 0.14em 0.45em),
+    repeating-linear-gradient(-45deg, #fff 0 0.14em, transparent 0.14em 0.45em);
+  border-radius: 0.25em;
+  transform: rotate(0deg);
+}
+
+.pp-plaid-title {
+  margin: 0 0 1.4em !important;
+  text-align: center;
+  font-size: 1.55em;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.pp-plaid-title b {
+  font-weight: 600;
+}
+
+.pp-point {
+  display: flex;
+  gap: 0.9em;
+  margin-bottom: 1.5em;
+}
+
+.pp-point > span svg {
+  width: 1.3em;
+  height: 1.3em;
+  margin-top: 0.1em;
+}
+
+.pp-point-title {
+  font-size: 1.05em;
+  font-weight: 500;
+  margin-bottom: 0.35em !important;
+}
+
+.pp-point .pp-p {
+  font-size: 1em;
+}
+
+/* Linked banks */
+.pp-banks {
+  margin-top: 1.6em;
+}
+
+.pp-bank {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1em 0;
+  border-bottom: 1px solid #ececec;
+}
+
+.pp-bank:last-child {
+  border-bottom: 0;
+}
+
+.pp-bank-name {
+  font-size: 1.05em;
+  margin-bottom: 0.35em !important;
+}
+
+.pp-bank-sub {
+  font-size: 0.9em;
+  color: #1a7f37;
+}
+
+/* Personal details */
+.pp-edit {
+  color: #006aff;
+  font-size: 0.95em;
+}
+
+.pp-field {
+  margin-top: 1.1em !important;
+  font-size: 0.9em;
+}
+
+.pp-value {
+  margin-top: 0.25em !important;
+  font-size: 1.05em;
+  line-height: 1.5;
+}
+
+.pp-card--outline + .pp-tile {
+  margin-top: 1.6em;
+}
+
+/* New offer */
+.pp-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin-bottom: 1.6em;
+  padding: 1.2em 1em;
+  border-radius: 0.3em;
+  background: #e7f8ec;
+  font-size: 1em;
+}
+
+.pp-banner svg {
+  width: 1.5em;
+  height: 1.5em;
+  color: #1a9e3f;
+}
+
+.pp-slider {
+  position: relative;
+  height: 0.22em;
+  margin: 1.6em 0.2em 0;
+  border-radius: 999px;
+  background: #006aff;
+}
+
+.pp-slider-thumb {
+  position: absolute;
+  right: -0.7em;
+  top: 50%;
+  width: 1.4em;
+  height: 1.4em;
+  border: 0.18em solid #006aff;
+  border-radius: 50%;
+  background: #fff;
+  transform: translateY(-50%);
+  box-sizing: border-box;
+}
+
+.pp-slider-ends {
+  display: flex;
+  justify-content: space-between;
+  margin: 1.1em 0 1.6em;
+  font-size: 0.85em;
+  color: #9a9a9a;
+}
+
+.pp-term {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75em 0;
+  font-size: 1em;
+}
+
+.pp-term-key {
+  color: #0057d1;
+  text-decoration: underline dotted #0057d1;
+  text-underline-offset: 0.3em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-layer,
+  .pp-scroll,
+  .pp-ripple {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── Pieces the explorations add ── */
+
+.pp-btn--grey {
+  background: #efefef;
+  color: #0057d1;
+}
+
+.pp-big--tight {
+  margin-bottom: 0.25em !important;
+}
+
+.pp-pill {
+  display: inline-block;
+  margin-bottom: 1.2em;
+  padding: 0.3em 0.55em;
+  border-radius: 0.4em;
+  background: #e5f0ff;
+  color: #0057d1;
+  font-size: 1em;
+}
+
+.pp-eligible-link {
+  margin-bottom: 1.2em !important;
+  font-size: 1em;
+}
+
+.pp-gap {
+  height: 1.2em;
+}
+
+.pp-banner > div {
+  flex: 1;
+}
+
+.pp-banner-link {
+  margin-top: 0.2em !important;
+  color: #0057d1;
+}
+
+.pp-banner--blue {
+  align-items: center;
+  background: #e8f1fe;
+  font-size: 0.92em;
+  line-height: 1.55;
+}
+
+/* A small stack of account cards beside the blue banner. */
+.pp-banner-art {
+  position: relative;
+  flex: 0 0 auto;
+  width: 3em;
+  height: 3em;
+}
+
+.pp-banner-art span {
+  position: absolute;
+  width: 2.4em;
+  height: 1.5em;
+  border-radius: 0.3em;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.pp-banner-art span:first-child {
+  top: 0.2em;
+  right: 0;
+}
+
+.pp-banner-art span:last-child {
+  top: 1.3em;
+  right: 0.5em;
+  background: #fff linear-gradient(90deg, #006aff 0 0.5em, transparent 0.5em) no-repeat 0.4em 50% / 1.2em 0.18em;
+}
+
+.pp-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  margin-top: 1.5em;
+}
+
+.pp-option {
+  padding: 1.05em 1em;
+  border: 1px solid #dcdcdc;
+  border-radius: 0.3em;
+  font-size: 1em;
+  line-height: 1.5;
+  background: #fff;
+}
+
+.pp-option.is-on {
+  border: 2px solid #006aff;
+  padding: calc(1.05em - 1px) calc(1em - 1px);
+}
+
+.pp-input {
+  display: flex;
+  align-items: center;
+  height: 3.6em;
+  margin-top: 1.6em !important;
+  padding: 0 1em;
+  border: 1px solid #d6d6d6;
+  border-radius: 0.3em;
+  background: #fff;
+  color: #8a8a8a;
+  font-size: 1em;
+}
+
+.pp-input.has-value {
+  border-color: #006aff;
+  color: #1a1a1a;
+}
+
+.pp-caret {
+  width: 1px;
+  height: 1.2em;
+  margin-left: 1px;
+  background: #006aff;
+  animation: pp-blink 1s steps(1) infinite;
+}
+
+@keyframes pp-blink {
+  50% { opacity: 0; }
+}
+
+.pp-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4em;
+  margin-top: 1.8em;
+}
+
+.pp-bullets p {
+  display: flex;
+  align-items: flex-start;
+  gap: 1em;
+  font-size: 1.02em;
+  line-height: 1.5;
+}
+
+.pp-bullets svg {
+  flex: 0 0 auto;
+  width: 1.7em;
+  height: 1.7em;
+}
+
+/* In the Explorations carousel the phone is sized by the slide's height. */
+.cs-carousel-slide .pp {
+  aspect-ratio: 590 / 470;
+  container-type: size;
+  align-items: center;
+}
+
+.cs-carousel-slide .pp-phone {
+  width: calc((90cqh - 18px) * 390 / 844 + 18px);
+  padding: 9px;
+  border-radius: 40px;
+  box-shadow: inset 0 0 0 1.5px #3a3a3a;
+}
+
+.cs-carousel-slide .pp-screen {
+  border-radius: 32px;
+}
+
+/* Headings and big figures use Square Sans Display, as in the original prototype. */
+.pp-title,
+.pp-title--lg,
+.pp-range,
+.pp-big,
+.pp-h3 {
+  font-family: "Square Sans Display", "Square Sans Text", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 500;
+}

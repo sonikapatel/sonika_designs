@@ -18,7 +18,7 @@ const CONCEPTS = [
     name: "Business Financing options",
     tone: "#dce5d2",
     summary:
-      "Sellers can clearly see the value of both types of loans and how they’re paid back from a high level. Because they are pre-eligible for both in this product structure, they can see varying loan amounts and fees associated when selecting “See offer”.",
+      "Sellers can clearly see the value of both types of loans and how they’re paid back from a high level.\n\nBecause they are pre-eligible for both in this product structure, they can see varying loan amounts and fees associated when selecting “See offer”.",
     notes: [
       "Two clear products with names on dashboard home as cards that also provide a line explanation. Flex Loan: pay per each day’s processing. Term Loan: pay monthly.",
       "A side by side comparison that has both max offers displayed in cards, with bullets under that describe characteristics like payment type, fees, etc.",
@@ -113,7 +113,8 @@ export default function MadLibs({ block }) {
     <div className="ml" ref={ref}>
       {(block.eyebrow || block.body) && (
         <div className="cs-v-default">
-          {block.eyebrow && <p className="cs-eyebrow">{block.eyebrow}</p>}
+          {block.number && <p className="sq-number">{block.number}</p>}
+          {block.eyebrow && <h2 className="cs-eyebrow">{block.eyebrow}</h2>}
           {block.body && <p className="cs-prose">{block.body}</p>}
         </div>
       )}

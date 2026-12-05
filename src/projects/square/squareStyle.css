@@ -1,0 +1,312 @@
+/* Square case study restyle, from the Figma frame "Square — Case Study"
+(2026 Resume / Portfolio). Scoped to this page only; the other case studies keep
+the shared layout in caseStudy/caseStudy.css. */
+
+/* Page head: a bold 32px title with the subtitle on one line under it. */
+.cs-page[data-project="square"] .cs-page-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.cs-page[data-project="square"] .cs-page-subtitle {
+  margin-top: 12px;
+  max-width: none;
+}
+
+/* Tighter rhythm: 40px between sections instead of 96px. */
+.cs-page[data-project="square"] .cs-hero {
+  margin-bottom: 40px;
+}
+
+.cs-page[data-project="square"] .cs-block {
+  margin-bottom: 40px;
+}
+
+/* One heading style for every section. */
+.cs-page[data-project="square"] .cs-eyebrow {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.33;
+}
+
+.cs-page[data-project="square"] .cs-prose,
+.cs-page[data-project="square"] .cs-media-caption {
+  text-align: left;
+  white-space: pre-line;
+}
+
+/* The chapter number over a section ("01", "02"). */
+.cs-page[data-project="square"] .sq-number {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--cs-accent);
+}
+
+/* The "How might we" question sits centred on a narrower measure. */
+.cs-page[data-project="square"] .sq-centered .cs-v-header {
+  align-items: center;
+  text-align: center;
+}
+
+.cs-page[data-project="square"] .sq-centered .cs-eyebrow {
+  max-width: 500px;
+}
+
+.cs-page[data-project="square"] .sq-centered .cs-prose {
+  max-width: 580px;
+  text-align: center;
+}
+
+/* Smaller headings inside a section. */
+.cs-page[data-project="square"] .sq-subhead {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--cs-accent);
+}
+
+.cs-page[data-project="square"] .sq-subhead--muted {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--cs-body);
+}
+
+/* The Current Experience: before and after recordings, edge to edge. */
+.cs-page[data-project="square"] .sq-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+}
+
+.cs-page[data-project="square"] .sq-stack-clip {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+.cs-page[data-project="square"] .sq-stack-caption {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--cs-body);
+}
+
+/* Phone recording on a black card. */
+.cs-page[data-project="square"] .sq-phone-card {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 24px 24px 24px;
+  border-radius: 24px;
+  background: #000;
+}
+
+.cs-page[data-project="square"] .sq-phone-clip {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 479px;
+  border-radius: 11% / 4.4%;
+}
+
+.cs-page[data-project="square"] .sq-phone-label {
+  position: absolute;
+  left: 29px;
+  bottom: 24px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #fff;
+}
+
+/* Explorations carousel: heading above, rounder slides, the caption right under
+the slide and the arrows last. The slide count is dropped. */
+.cs-page[data-project="square"] .sq-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cs-page[data-project="square"] .cs-carousel-viewport {
+  border-radius: 16px;
+}
+
+.cs-page[data-project="square"] .cs-carousel-slide {
+  border-radius: 16px;
+  border-color: #cbcbcb;
+}
+
+.cs-page[data-project="square"] .cs-carousel-slide img,
+.cs-page[data-project="square"] .cs-carousel-slide video {
+  aspect-ratio: 590 / 470;
+}
+
+.cs-page[data-project="square"] .cs-carousel .cs-carousel-viewport {
+  order: 0;
+}
+
+.cs-page[data-project="square"] .cs-carousel .cs-media-caption {
+  order: 1;
+}
+
+.cs-page[data-project="square"] .cs-carousel .cs-carousel-controls {
+  order: 2;
+}
+
+.cs-page[data-project="square"] .cs-carousel-count {
+  display: none;
+}
+
+/* Impact: the three stats in one rounded, outlined card. */
+.cs-page[data-project="square"] .sq-impact .cs-v-stats {
+  gap: 19px;
+}
+
+.cs-page[data-project="square"] .sq-impact .cs-stat-row {
+  align-items: center;
+  padding: 16px;
+  border: 1px solid #cecece;
+  border-radius: 24px;
+}
+
+/* ── Workshop ── */
+
+/* Tabs show the concept names only. */
+.cs-page[data-project="square"] .ml-tab-n {
+  display: none;
+}
+
+.cs-page[data-project="square"] .ml {
+  gap: 16px;
+}
+
+/* The board and the concept card side by side, the concept demo under both. */
+.cs-page[data-project="square"] .ml-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 346fr) minmax(0, 358fr);
+  gap: 16px;
+}
+
+.cs-page[data-project="square"] .ml-screens {
+  grid-column: 1 / -1;
+}
+
+.cs-page[data-project="square"] .ml-board {
+  gap: 0;
+  padding: 14px 15px 18px;
+  border-radius: 2px;
+}
+
+.cs-page[data-project="square"] .ml-board .ml-kicker {
+  display: none;
+}
+
+/* The board is drawn at about half size, as in the Figma frame. */
+.cs-page[data-project="square"] .ml-sentence {
+  gap: 8px 6px;
+  font-size: 12.5px;
+}
+
+.cs-page[data-project="square"] .ml-group {
+  gap: 4px;
+}
+
+.cs-page[data-project="square"] .ml-slot {
+  width: 92px;
+  min-height: 72px;
+}
+
+.cs-page[data-project="square"] .ml-note {
+  gap: 3px;
+  padding: 6px 6px 7px;
+  font-size: 6.5px;
+  line-height: 1.35;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 3px 7px rgba(0, 0, 0, 0.1);
+}
+
+.cs-page[data-project="square"] .ml-note-label {
+  font-size: 5.5px;
+}
+
+/* The concept card carries the summary only; the name stays for screen readers. */
+.cs-page[data-project="square"] .ml-concept {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px 32px 32px;
+  border-radius: 8px;
+}
+
+.cs-page[data-project="square"] .ml-concept .ml-kicker {
+  display: none;
+}
+
+.cs-page[data-project="square"] .ml-concept-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.cs-page[data-project="square"] .ml-concept-summary {
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* Phones: the board goes back to full size and stacks over the concept card, so
+the sticky notes stay readable. */
+@media (max-width: 767px) {
+  .cs-page[data-project="square"] .ml-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs-page[data-project="square"] .ml-board {
+    padding: 20px 16px 24px;
+  }
+
+  .cs-page[data-project="square"] .ml-sentence {
+    gap: 14px 12px;
+    font-size: 17px;
+  }
+
+  .cs-page[data-project="square"] .ml-group {
+    gap: 8px;
+  }
+
+  .cs-page[data-project="square"] .ml-slot {
+    width: 150px;
+    min-height: 0;
+  }
+
+  .cs-page[data-project="square"] .ml-note {
+    gap: 6px;
+    padding: 12px 12px 14px;
+    font-size: 11.5px;
+  }
+
+  .cs-page[data-project="square"] .ml-note-label {
+    font-size: 9.5px;
+  }
+
+  .cs-page[data-project="square"] .ml-concept {
+    padding: 20px 16px 24px;
+  }
+
+  .cs-page[data-project="square"] .sq-phone-clip {
+    height: auto;
+    max-height: 479px;
+  }
+
+  .cs-page[data-project="square"] .sq-impact .cs-stat-row {
+    align-items: stretch;
+  }
+}
