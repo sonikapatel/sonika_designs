@@ -63,44 +63,35 @@ function Arrow({ dir }) {
 
 /* One version of the setup on the dark media ground: a version tag, the screenshot or
    prototype recording, and short labels around it, each with an arrow pointing at the
-   screen. Every card uses the same grid, so the media is the same width on every
-   slide whether or not that version has labels at its sides. On narrow screens the
-   labels become a list under the media. */
+   screen. The media is 80% of the card on every slide, so the labels sit above and
+   below it. On narrow screens they become a list under the media. */
 function VersionCard({ slide }) {
   const { top, left, right, bottom = [] } = slide.notes;
+  const note = (text, where, dir) =>
+    text && (
+      <p key={text} className={`rb-shot-note rb-shot-note--${where}`}>
+        {dir === "down" && <span>{text}</span>}
+        <Arrow dir={dir} />
+        {dir === "up" && <span>{text}</span>}
+      </p>
+    );
   return (
     <figure className="rb-shot">
       <span className="rb-shot-tag">{slide.tag}</span>
-      {top && (
-        <p className="rb-shot-note rb-shot-note--top">
-          <span>{top}</span>
-          <Arrow dir="down" />
-        </p>
-      )}
-      {left && (
-        <p className="rb-shot-note rb-shot-note--left">
-          <span>{left}</span>
-          <Arrow dir="right" />
-        </p>
-      )}
+      {/* Labels above the screen: the left one over its left edge, the right one over
+          its right edge, and a single one centred. */}
+      <div className="rb-shot-row rb-shot-row--top">
+        {note(left, "start", "down")}
+        {note(top, "center", "down")}
+        {note(right, "end", "down")}
+      </div>
       {isVideo(slide.src) ? (
         <video className="rb-shot-image" src={slide.src} poster={slide.poster} controls muted playsInline preload="none" aria-label={slide.alt} />
       ) : (
         <img className="rb-shot-image" src={slide.src} alt={slide.alt} />
       )}
-      {right && (
-        <p className="rb-shot-note rb-shot-note--right">
-          <Arrow dir="left" />
-          <span>{right}</span>
-        </p>
-      )}
-      <div className={`rb-shot-bottom${bottom.length > 1 ? " rb-shot-bottom--split" : ""}`}>
-        {bottom.map((note) => (
-          <p key={note} className="rb-shot-note rb-shot-note--bottom">
-            <Arrow dir="up" />
-            <span>{note}</span>
-          </p>
-        ))}
+      <div className={`rb-shot-row rb-shot-row--bottom${bottom.length > 1 ? " rb-shot-row--split" : ""}`}>
+        {bottom.map((text) => note(text, "center", "up"))}
       </div>
     </figure>
   );
