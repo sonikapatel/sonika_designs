@@ -105,7 +105,7 @@ export default function Carousel({ block }) {
         >
           {slides.map((slide, i) => (
             <li
-              key={slide.src}
+              key={slide.key || slide.src}
               className="cs-carousel-slide"
               style={{ width: slideW || "82%" }}
               aria-roledescription="slide"
@@ -113,8 +113,11 @@ export default function Carousel({ block }) {
               aria-hidden={i !== index}
               onClick={() => i !== index && goTo(i)}
             >
-              {/* Video slides are short UI clips; they loop silently like GIFs. */}
-              {isVideo(slide.src) ? (
+              {/* A slide can bring its own component (a coded prototype); video
+                  slides are short UI clips that loop silently like GIFs. */}
+              {slide.Component ? (
+                <slide.Component label={slide.alt} />
+              ) : isVideo(slide.src) ? (
                 <video
                   src={slide.src}
                   aria-label={slide.alt}
