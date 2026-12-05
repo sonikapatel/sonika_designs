@@ -130,6 +130,7 @@ export function VersionCarousel({ block }) {
         {block.slides.map((slide, i) => (
           <li key={slide.tag} className="rb-versions-slide" aria-label={`${slide.tag}, ${i + 1} of ${block.slides.length}`}>
             <VersionCard slide={slide} />
+            {slide.comment && <p className="cs-media-caption rb-versions-comment">{slide.comment}</p>}
           </li>
         ))}
       </ol>

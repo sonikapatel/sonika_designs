@@ -66,7 +66,6 @@
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  border-radius: 24px;
 }
 
 .rb-versions-track::-webkit-scrollbar {
@@ -77,6 +76,13 @@
   flex: 0 0 100%;
   scroll-snap-align: start;
   display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* The comment under each version, in the same style as a media caption. */
+.rb-versions-comment {
+  margin: 0;
 }
 
 /* One annotated version on the dark media ground. The media is 80% of the card on
@@ -84,7 +90,6 @@
 .rb-shot {
   margin: 0;
   position: relative;
-  flex: 1;
   background: var(--cs-media-ground);
   border-radius: 24px;
   padding: 20px 0 22px;
@@ -115,7 +120,7 @@
 
 .rb-shot-row {
   width: 80%;
-  min-height: 46px;
+  min-height: 64px;
   display: flex;
   justify-content: center;
   gap: 16px;
@@ -177,7 +182,7 @@
 
   .rb-question-text { font-size: 20px; }
 
-  .rb-versions-track { border-radius: 16px; gap: 12px; }
+  .rb-versions-track { gap: 12px; }
 
   .rb-shot {
     border-radius: 16px;

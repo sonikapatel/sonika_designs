@@ -92,6 +92,8 @@ export const ROLLOUT_BLOCKS = [
     slides: [
       {
         tag: "v0",
+        comment:
+          "The original setup. An admin searched for managers and teams and added them by hand in one dialog, with nothing to say what the step was for or what came after it.",
         src: "/images/criteria/rollout/v0-recipients.png",
         alt: "The original setup dialog, “Who is receiving Weekly Manager Check-ins?”, with a manager picker on the left and a list of selected managers and teams on the right",
         notes: {
@@ -102,6 +104,8 @@ export const ROLLOUT_BLOCKS = [
       },
       {
         tag: "v1",
+        comment:
+          "The onboarding prototype. Each step has its own section that says what it is for, with in-progress and complete states, and a summary previews progress toward launch.",
         src: "/images/criteria/onboarding-sept4.mov",
         poster: "/images/criteria/rollout/onboarding-v1-poster.jpg",
         alt: "A recording of the onboarding prototype: a setup page with one section per step and a summary of progress",
@@ -112,6 +116,8 @@ export const ROLLOUT_BLOCKS = [
       },
       {
         tag: "v2",
+        comment:
+          "Check-Ins with a rollout plan, as a concept. An HR leader pilots one team against goals they set, watches the results week by week, then approves each wave for the rest of the organization. The figures are sample data.",
         src: "/images/criteria/rollout/rollout-prototype.mp4",
         poster: "/images/criteria/rollout/rollout-prototype-poster.jpg",
         alt: "A recording of the Check-Ins rollout prototype: setting pilot goals, planning the rollout, watching pilot results and approving the first wave",
