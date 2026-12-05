@@ -55,7 +55,7 @@ export const SCRIPT = [
 
 export function Typing() {
   return (
-    <div className="cf-typing" aria-label="Coach Bo is typing">
+    <div className="cf-typing" role="img" aria-label="Coach Bo is typing">
       <span />
       <span />
       <span />
@@ -63,7 +63,7 @@ export function Typing() {
   );
 }
 
-function Chat({ sent, onSend, onView, reduceMotion }) {
+function Chat({ sent, onSend, onView, reduceMotion, fieldRef }) {
   const [thinking, setThinking] = useState(false);
   const log = useRef(null);
   const timer = useRef(null);
@@ -96,21 +96,24 @@ function Chat({ sent, onSend, onView, reduceMotion }) {
   return (
     <div className="cf-chat">
       <div className="cf-head">
-        <p className="cf-title">Weekly Check-In</p>
+        <h3 className="cf-title">Weekly Check-In</h3>
         <p className="cf-sub">
           Your responses will be summarized and shared with your manager and company leaders.
         </p>
       </div>
 
-      <div className="cf-log" ref={log} aria-live="polite">
+      {/* A scrolling region has to be reachable by keyboard, so the log takes focus. */}
+      <div className="cf-log" ref={log} role="log" aria-label="Conversation with Coach Bo" tabIndex={0}>
         {SCRIPT.slice(0, sent).map((s, i) => (
           <React.Fragment key={i}>
             {s.bo.map((line) => (
               <p key={line} className="cf-bo">
+                <span className="cf-sr">Coach Bo: </span>
                 {line}
               </p>
             ))}
             <motion.p className="cf-me" {...fadeIn()}>
+              <span className="cf-sr">You: </span>
               {s.reply}
             </motion.p>
           </React.Fragment>
@@ -118,6 +121,7 @@ function Chat({ sent, onSend, onView, reduceMotion }) {
         {ready &&
           step.bo.map((line, j) => (
             <motion.p key={line} className="cf-bo" {...fadeIn(j * 0.25)}>
+              <span className="cf-sr">Coach Bo: </span>
               {line}
             </motion.p>
           ))}
@@ -126,6 +130,7 @@ function Chat({ sent, onSend, onView, reduceMotion }) {
         {done && !thinking && (
           <motion.div className="cf-wrap" {...fadeIn()}>
             <p className="cf-bo">
+              <span className="cf-sr">Coach Bo: </span>
               Got it — I'll make sure that gets passed along. Thanks for sharing these updates,
               sounds like you're making solid progress. Have a great weekend!
             </p>
@@ -136,7 +141,7 @@ function Chat({ sent, onSend, onView, reduceMotion }) {
             <p className="cf-complete">
               Your check-in is complete for the week of 1/14.{" "}
               <button type="button" className="cf-link" onClick={onView}>
-                View it in Career History →
+                View it in Career History <span aria-hidden="true">→</span>
               </button>
             </p>
           </motion.div>
@@ -152,14 +157,17 @@ function Chat({ sent, onSend, onView, reduceMotion }) {
         }}
       >
         <input
+          ref={fieldRef}
           className="cf-field"
           readOnly
           value={ready ? step.reply : ""}
           placeholder={done ? "Check-in complete" : "Type your response…"}
-          aria-label="Your response"
+          aria-label="Your response, already written for this demo"
         />
-        <button type="submit" className="cf-send" aria-label="Send" disabled={!ready}>
-          ↑
+        {/* aria-disabled, not disabled: the button keeps keyboard focus between answers
+            and after the last one. */}
+        <button type="submit" className="cf-send" aria-label="Send response" aria-disabled={!ready}>
+          <span aria-hidden="true">↑</span>
         </button>
       </form>
     </div>
@@ -175,7 +183,7 @@ export function Board({ project }) {
     <div className="ch-board">
       <div className="ch-head">
         <div>
-          <p className="ch-month">January 2026</p>
+          <h4 className="ch-month">January 2026</h4>
           <p className="ch-sub">
             Weekly overview of your completed team deliverables and milestone check-ins.
           </p>
@@ -186,13 +194,13 @@ export function Board({ project }) {
         </div>
       </div>
       <div className="ch-scroll">
-        <div className="ch-grid">
+        <div className="ch-grid" role="list" aria-label="Projects completed this week, by day">
           {WEEK.map((d, di) => {
             const landed = di === TODAY && project;
             return (
-              <div key={d.day} className="ch-col">
-                <p className="ch-day">{d.day}</p>
-                <p className="ch-date">{d.date}</p>
+              <div key={d.day} className="ch-col" role="listitem" aria-label={`${d.day}, ${d.date}`}>
+                <p className="ch-day" aria-hidden="true">{d.day}</p>
+                <p className="ch-date" aria-hidden="true">{d.date}</p>
                 <div className="ch-stack">
                   {d.projects.map((p) => (
                     <ProjectCard key={p.title} project={p} still />
@@ -203,6 +211,7 @@ export function Board({ project }) {
                       <span className="ch-plus" aria-hidden="true">
                         +
                       </span>
+                      <span className="cf-sr">No projects. </span>
                       Add completed project
                     </div>
                   )}
@@ -224,8 +233,23 @@ export default function CheckInFlow({ block }) {
   const [stage, setStage] = useState("chat");
   const [landed, setLanded] = useState(false);
   const [run, setRun] = useState(0);
+  const field = useRef(null);
+  const screen = useRef(null);
+  // Where focus goes after a control that is about to disappear is pressed.
+  const [focusNext, setFocusNext] = useState(null);
 
   const done = sent === SCRIPT.length;
+
+  useEffect(() => {
+    if (!focusNext) return;
+    (focusNext === "field" ? field.current : screen.current)?.focus({ preventScroll: true });
+    setFocusNext(null);
+  }, [focusNext, stage, run]);
+
+  const showHistory = () => {
+    setStage("history");
+    setFocusNext("screen");
+  };
 
   // The board appears first, then the logged project flies onto today.
   useEffect(() => {
@@ -239,13 +263,15 @@ export default function CheckInFlow({ block }) {
     setSent(0);
     setStage("chat");
     setRun((r) => r + 1);
+    // "Start over" leaves the bar, so focus returns to the first answer.
+    setFocusNext("field");
   };
 
   return (
-    <figure className="ch cf">
+    <figure className="ch cf" aria-label="Interactive demo: a weekly check-in with Coach Bo, then the project it logs on Career History">
       <div className="cs-media-frame cf-frame">
         <div className="cf-bar">
-          <ol className="cf-steps" aria-label="Flow">
+          <ol className="cf-steps" aria-label="Steps in this demo">
             <li>
               <button
                 type="button"
@@ -265,15 +291,16 @@ export default function CheckInFlow({ block }) {
                 className={`cf-step${stage === "history" ? " is-on" : ""}`}
                 aria-current={stage === "history" ? "step" : undefined}
                 disabled={!done}
-                onClick={() => setStage("history")}
+                onClick={showHistory}
               >
                 <span className="cf-num">2</span> Career History
+                {!done && <span className="cf-sr"> (available once the check-in is complete)</span>}
               </button>
             </li>
           </ol>
           {sent > 0 && (
             <button type="button" className="cf-replay" onClick={restart}>
-              ↺ Start over
+              <span aria-hidden="true">↺ </span>Start over
             </button>
           )}
         </div>
@@ -290,25 +317,32 @@ export default function CheckInFlow({ block }) {
               <motion.div
                 key={`chat-${run}`}
                 className="cf-screen"
-                initial={{ opacity: 0 }}
+                initial={reduceMotion ? false : { opacity: 0 }}
                 animate={{ opacity: 1 }}
               >
                 <Chat
                   sent={sent}
                   onSend={() => setSent((n) => n + 1)}
-                  onView={() => setStage("history")}
+                  onView={showHistory}
                   reduceMotion={reduceMotion}
+                  fieldRef={field}
                 />
               </motion.div>
             ) : (
               <motion.div
                 key="history"
                 className="ch-screen"
-                initial={{ opacity: 0 }}
+                ref={screen}
+                tabIndex={-1}
+                role="group"
+                aria-labelledby="cf-history-title"
+                initial={reduceMotion ? false : { opacity: 0 }}
                 animate={{ opacity: 1 }}
               >
                 <div className="ch-titlebar">
-                  <p className="ch-title">Krishna’s Career History</p>
+                  <h3 className="ch-title" id="cf-history-title">
+                    Krishna’s Career History
+                  </h3>
                   <p className="ch-role">Product Designer</p>
                 </div>
                 <Board project={landed ? PROJECT : null} />
