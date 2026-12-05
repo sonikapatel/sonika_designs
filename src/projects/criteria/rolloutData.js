@@ -26,6 +26,7 @@ export const ROLLOUT_NAV = [
       { id: "core-value", label: "The Core Value" },
       { id: "hr-leaders", label: "For HR Leaders" },
       { id: "managers", label: "For Managers" },
+      { id: "manager-research", label: "Manager Research" },
     ],
   },
   {
@@ -139,6 +140,27 @@ export const ROLLOUT_BLOCKS = [
     variant: "question",
     eyebrow: "For Managers",
     question: "How might we provide value to managers who are taking action on this information?",
+  },
+  /* The research behind the manager work: the card sort from the first Criteria case
+     study, with the same copy and the same findings. */
+  {
+    id: "manager-research",
+    variant: "default",
+    eyebrow: "What managers prioritize",
+    body: "I led a generative research study alongside a card sorting exercise with managers across domains and levels of leadership, to understand which information managers prioritize in 1:1s with their direct reports.",
+  },
+  {
+    variant: "card-sort",
+  },
+  {
+    variant: "side-to-side",
+    eyebrow: "What managers prioritized",
+    body: "Across 10 managers, the sort pointed the same way: managers wanted the context behind how someone was doing more than a measure of it. Each finding shaped what 1:1 prep shows first.",
+    orderedList: [
+      "Current blockers and this week’s wins ranked highest, so 1:1 prep opens with them, before any score.",
+      "A trend over the past four weeks mattered more than a single week, so the dashboard shows mood, progress and readiness over time.",
+      "Strengths and motivators were wanted but rarely at hand, so prep guides pull them in from each employee’s pre-hire assessments.",
+    ],
   },
   /* v0 → v1 → v2 for managers, following the second "All Projects" row in the portfolio
      Figma file. v1 is the manager dashboard prototype; v2 is a concept that brings the
