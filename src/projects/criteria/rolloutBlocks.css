@@ -90,9 +90,10 @@
 .rb-shot {
   margin: 0;
   position: relative;
+  flex: 1;
   background: var(--cs-media-ground);
   border-radius: 24px;
-  padding: 20px 0 22px;
+  padding: 44px 0 26px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -108,19 +109,25 @@
   font-size: 12px;
 }
 
-/* Every screen sits in the same 16:10 box, so stills and recordings line up. */
+/* Every screen is 80% of the card and keeps its own shape, so a label above or below
+   sits against the screen itself and never against an empty bar. */
 .rb-shot-image {
   display: block;
   width: 80%;
-  aspect-ratio: 16 / 10;
-  object-fit: contain;
+  height: auto;
   border-radius: 6px;
+}
+
+/* A recording's shape comes from its slide (set inline), so the box is right before
+   the video loads. */
+video.rb-shot-image {
+  object-fit: contain;
   background: #0d0d0d;
 }
 
 .rb-shot-row {
   width: 80%;
-  min-height: 64px;
+  min-height: 34px;
   display: flex;
   justify-content: center;
   gap: 16px;
@@ -148,14 +155,6 @@
 /* Left and right labels hug the screen's left and right edges. */
 .rb-shot-note--start { margin-right: auto; align-items: flex-start; text-align: left; }
 .rb-shot-note--end { margin-left: auto; align-items: flex-end; text-align: right; }
-
-/* The arrow is drawn sideways and turned, so give it its turned height. */
-.rb-arrow {
-  flex: none;
-  width: 22px;
-  margin: 7px 0;
-  opacity: 0.85;
-}
 
 @media (max-width: 720px) {
   .rb-flow {
@@ -195,8 +194,6 @@
 
   /* The media leads and the labels read as a plain list under it. */
   .rb-shot-image { order: -1; width: 100%; }
-
-  .rb-arrow { display: none; }
 
   .rb-shot-row,
   .rb-shot-row--split {
