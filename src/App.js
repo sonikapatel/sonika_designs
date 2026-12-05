@@ -4,6 +4,7 @@ import About from "./About";
 import ProjectPage from "./projects/ProjectPage";
 import Hbh3Page from "./projects/hbh3/Hbh3Page";
 import CriteriaPage from "./projects/criteria/CriteriaPage";
+import RolloutPage from "./projects/criteria/RolloutPage";
 import FikaPage from "./projects/fika/FikaPage";
 import SquarePage from "./projects/square/SquarePage";
 import HomeasePage from "./projects/homease/HomeasePage";
@@ -28,6 +29,7 @@ export default function App() {
           element={<Navigate to="/projects/hbh-3" replace />}
         />
         <Route path="/projects/criteria" element={<CriteriaPage />} />
+        <Route path="/projects/criteria-rollout" element={<RolloutPage />} />
         <Route path="/projects/fika" element={<FikaPage />} />
         <Route path="/projects/square" element={<SquarePage />} />
         <Route path="/projects/homease" element={<HomeasePage />} />

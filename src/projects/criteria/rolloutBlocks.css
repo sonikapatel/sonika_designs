@@ -1,0 +1,232 @@
+/* Core value flow: three boxes rising left to right. */
+.rb-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 80px;
+}
+
+.rb-flow-step {
+  position: relative;
+  flex: 0 1 auto;
+  max-width: 220px;
+  padding: 18px 22px;
+  border-radius: var(--cs-radius);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.5;
+  /* Each box sits one step lower than the next. */
+  margin-bottom: calc((2 - var(--rb-rise)) * 30px);
+}
+
+.rb-flow-step--teal { background: #1f9c9c; }
+.rb-flow-step--red { background: #8f1d22; }
+.rb-flow-step--blue { background: #2a3aa8; }
+
+.rb-flow-link {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 80px;
+  height: 34px;
+  transform: translateY(-80%);
+  color: #202020;
+}
+
+/* "How might we" question. */
+.rb-question .cs-eyebrow {
+  margin-bottom: 12px;
+}
+
+.rb-question-text {
+  margin: 0;
+  max-width: 660px;
+  font-size: 24px;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: #202020;
+}
+
+/* Version carousel: one annotated card per version, scrolled with snap. */
+.rb-versions {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rb-versions-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 24px;
+}
+
+.rb-versions-track::-webkit-scrollbar {
+  display: none;
+}
+
+.rb-versions-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: flex;
+}
+
+/* One annotated version on the dark media ground. The side columns are a fixed share
+   of the card on every slide, so the media is the same width from v0 to v2. */
+.rb-shot {
+  margin: 0;
+  position: relative;
+  flex: 1;
+  background: var(--cs-media-ground);
+  border-radius: 24px;
+  padding: 52px 20px 24px;
+  display: grid;
+  grid-template-columns: minmax(104px, 1.3fr) minmax(0, 4.2fr) minmax(104px, 1.3fr);
+  grid-template-rows: minmax(52px, auto) auto minmax(52px, auto);
+  grid-template-areas:
+    ". top ."
+    "left shot right"
+    ". bottom .";
+  column-gap: 12px;
+  row-gap: 10px;
+  align-items: center;
+  color: #fff;
+}
+
+.rb-shot-tag {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  font-size: 14px;
+}
+
+/* Every screen sits in the same 16:10 box, so stills and recordings line up. */
+.rb-shot-image {
+  grid-area: shot;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #0d0d0d;
+}
+
+.rb-shot-note {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.rb-arrow {
+  flex: none;
+  opacity: 0.85;
+}
+
+.rb-shot-note--top {
+  grid-area: top;
+  flex-direction: column;
+  align-self: end;
+  text-align: center;
+}
+
+/* Vertical arrows are drawn sideways and turned, so give them their turned height. */
+.rb-shot-note--top .rb-arrow,
+.rb-shot-note--bottom .rb-arrow {
+  margin: 8px 0;
+}
+
+.rb-shot-note--left {
+  grid-area: left;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.rb-shot-note--right { grid-area: right; }
+
+.rb-shot-bottom {
+  grid-area: bottom;
+  align-self: start;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.rb-shot-note--bottom {
+  flex-direction: column;
+  text-align: center;
+}
+
+.rb-shot-bottom--split {
+  justify-content: space-between;
+  padding: 0 8%;
+}
+
+@media (max-width: 720px) {
+  .rb-flow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .rb-flow-step {
+    max-width: none;
+    margin-bottom: 0;
+  }
+
+  .rb-flow-link {
+    left: 50%;
+    top: 100%;
+    width: 2px;
+    height: 28px;
+    transform: none;
+    background: #202020;
+  }
+
+  .rb-flow-link path { display: none; }
+
+  .rb-question-text { font-size: 20px; }
+
+  .rb-versions-track { border-radius: 16px; gap: 12px; }
+
+  .rb-shot {
+    border-radius: 16px;
+    padding: 48px 16px 20px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "shot" "top" "left" "right" "bottom";
+    row-gap: 10px;
+    align-items: start;
+  }
+
+  .rb-shot-tag { top: 16px; left: 16px; }
+
+  /* Stacked under the media, the labels read as a plain list. */
+  .rb-arrow { display: none; }
+
+  .rb-shot-note,
+  .rb-shot-note--left,
+  .rb-shot-note--top,
+  .rb-shot-note--bottom {
+    justify-content: flex-start;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .rb-shot-bottom,
+  .rb-shot-bottom--split {
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+  }
+}
