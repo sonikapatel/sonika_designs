@@ -27,6 +27,8 @@ export const ROLLOUT_NAV = [
       { id: "hr-leaders", label: "For HR Leaders" },
       { id: "managers", label: "For Managers" },
       { id: "manager-research", label: "Manager Research" },
+      { id: "ics", label: "For ICs" },
+      { id: "timeline", label: "The Timeline Approach" },
     ],
   },
   {
@@ -38,6 +40,7 @@ export const ROLLOUT_NAV = [
       { id: "pilot-results", label: "Pilot Results" },
       { id: "waves", label: "Rollout in Waves" },
       { id: "decisions", label: "Design Decisions" },
+      { id: "outcomes", label: "Outcomes" },
     ],
   },
 ];
@@ -212,6 +215,57 @@ export const ROLLOUT_BLOCKS = [
       },
     ],
   },
+  /* For ICs: the question, the conversation with Coach Bo, and the timeline approach.
+     The Coach Bo recording, the timeline copy and the check-in flow come from the first
+     Criteria case study. */
+  {
+    id: "ics",
+    variant: "question",
+    eyebrow: "For ICs",
+    question: "How might we incentivize ICs to engage with Coach Bo weekly, in addition to managers enforcing participation in Check-Ins?",
+  },
+  {
+    variant: "default",
+    body: [
+      [
+        { text: "Internally, " },
+        { text: "engagement with Coach Bo was 15%", bold: true },
+        { text: ". Every insight a manager or leader sees depends on employees checking in each week, but the first version gave ICs almost nothing back. Most of the value flowed up the org chart." },
+      ],
+    ],
+  },
+  {
+    id: "conversation",
+    variant: "default",
+    eyebrow: "The conversational experience",
+    body: "Coach Bo is an AI coach that runs the weekly check-in as a conversation, asking “How was last week?”, “What did you accomplish this week?” and “What are you looking to accomplish next?”",
+  },
+  {
+    variant: "media",
+    src: "/images/criteria/check_in_chat.mov",
+    alt: "A recording of the weekly check-in conversation with Coach Bo",
+    caption:
+      "An intuitive chat interface that helps employees think through their work, recognize patterns, and understand performance. I iterated and prototyped visual styles for an intelligent chat interface that matched our design system for Check-Ins.",
+  },
+  {
+    id: "timeline",
+    variant: "side-to-side",
+    eyebrow: "The timeline approach",
+    body: [
+      "To give ICs something back, I explored a personal growth timeline. It turns each check-in into part of an IC’s own record, and lets them credit the teammates who helped. It was explored but not shipped.",
+      "The timeline is fed by the check-in itself. Whatever an IC tells Coach Bo they finished becomes a project on their Career History, with the teammate they credited and links to the work, so there is no second place to log it.",
+    ],
+    orderedList: [
+      "Every project logged through Coach Bo, laid out across their tenure",
+      "Their progression over time, as a record they own",
+      "Shout-outs to the colleagues who were pivotal to a project",
+    ],
+  },
+  {
+    variant: "check-in-flow",
+    caption:
+      "From check-in to Career History. Answer Coach Bo’s weekly check-in, where one follow-up asks who helped so they get a shout-out, then follow the project Bo logs onto Friday of the Career History board. Each completed project links straight to its outputs, so contributors can point to their work in conversations about growth.",
+  },
   {
     id: "pilot-first",
     variant: "default",
@@ -315,6 +369,24 @@ export const ROLLOUT_BLOCKS = [
         title: "Nothing goes out without approval",
         body: "Meeting the goals unlocks the rollout. It never starts a wave. The HR leader approves each one.",
       },
+    ],
+  },
+  {
+    id: "outcomes",
+    variant: "default",
+    eyebrow: "Outcomes",
+    body: [
+      [
+        { text: "The redesigned Check-Ins onboarding experience " },
+        { text: "launched to 5% of mid-market accounts", bold: true },
+        { text: ", alongside a limited beta of Coaching v1: the weekly Coach Bo chat and the manager dashboard with 1:1 prep. In-product merchandising " },
+        { text: "was checked out by 28% of existing Develop users", bold: true },
+        { text: " during the four-week rollout." },
+      ],
+      [
+        { text: "The work created a scalable onboarding foundation that enabled Criteria to expand Check-Ins to larger organizations.", bold: true },
+        { text: " I left before the remaining post-launch numbers were available." },
+      ],
     ],
   },
 ];
