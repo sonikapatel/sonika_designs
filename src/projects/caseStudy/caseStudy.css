@@ -23,6 +23,9 @@
   --cs-dark: #273142;
   /* The light ground media sits on, in place of the old dark card. */
   --cs-ground: #f7f7f7;
+  /* The black ground behind media: covers, stills, recordings, prototypes and
+     carousel slides. Text cards stay on the light ground above. */
+  --cs-media-ground: #000;
   /* One corner radius for every container and piece of media across the case
      studies, so cards, recordings and stills all share the same edge. */
   --cs-radius: 4px;
@@ -179,7 +182,7 @@
 }
 
 .cs-hero {
-  background: var(--cs-ground);
+  background: var(--cs-media-ground);
   border-radius: var(--cs-radius);
   /* Percentages, not fixed px, so the mockup keeps its Figma inset ratio at every
      column width: 14.5% each side leaves the artwork at 71% of the card. */
@@ -433,7 +436,7 @@
 /* Media sits on the light ground with a generous inset; the caption reads as page
    copy below it. */
 .cs-media-frame {
-  background: var(--cs-ground);
+  background: var(--cs-media-ground);
   border-radius: var(--cs-radius);
   padding: 40px;
 }
@@ -739,8 +742,8 @@
   flex: 0 0 auto;
   border-radius: var(--cs-radius);
   overflow: hidden;
-  background: var(--cs-ground);
-  border: 1px solid var(--cs-rule);
+  background: var(--cs-media-ground);
+  border: 1px solid var(--cs-media-ground);
 }
 
 .cs-carousel-slide img,

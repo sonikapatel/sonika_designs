@@ -14,7 +14,7 @@
 
 /* Same ground and inset as the Fika recordings around it. */
 .ft-stage {
-  background: var(--cs-ground);
+  background: var(--cs-media-ground);
   border-radius: var(--cs-radius);
   padding: 40px;
   display: flex;
