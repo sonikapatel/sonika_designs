@@ -25,6 +25,7 @@ export const ROLLOUT_NAV = [
       { id: "context", label: "Context" },
       { id: "core-value", label: "The Core Value" },
       { id: "hr-leaders", label: "For HR Leaders" },
+      { id: "managers", label: "For Managers" },
     ],
   },
   {
@@ -129,6 +130,62 @@ export const ROLLOUT_BLOCKS = [
           left: "Demonstrate the value of Check-Ins progressively",
           right: "View progression after 1 week before rolling out to other teams and managers",
           bottom: ["Initial rollout with 1 large team internally"],
+        },
+      },
+    ],
+  },
+  {
+    id: "managers",
+    variant: "question",
+    eyebrow: "For Managers",
+    question: "How might we provide value to managers who are taking action on this information?",
+  },
+  /* v0 → v1 → v2 for managers, following the second "All Projects" row in the portfolio
+     Figma file. v1 is the manager dashboard prototype; v2 is a concept that brings the
+     1:1 prep into the calendar invite in Microsoft Teams. Both are built in code and
+     every person and figure in them is sample data. */
+  {
+    variant: "version-carousel",
+    label: "Manager experience versions",
+    slides: [
+      {
+        tag: "v0",
+        comment:
+          "The original dashboard. A manager saw team-wide scores for completion, mood and progress and a chart over time, with nothing to say what a score meant or what to do next.",
+        src: "/images/criteria/rollout/v0-dashboard.png",
+        alt: "The original manager dashboard: a greeting, focus and mantra cards, three score cards for check-in completion, average mood and average progress, and a line chart of mood, progress and readiness over time",
+        notes: {
+          left: "How does a manager take action?",
+          right: "Original dashboard",
+          bottom: ["What do scores refer to?"],
+        },
+      },
+      {
+        tag: "v1",
+        comment:
+          "The manager dashboard prototype. Each direct report has a card with their status and sentiment, and opening one prepares the manager for the 1:1: energy over four weeks, goals, blockers, motivators and strengths. The people and figures are sample data.",
+        src: "/images/criteria/rollout/manager-dashboard.mp4",
+        ratio: "16 / 10",
+        poster: "/images/criteria/rollout/manager-dashboard-poster.jpg",
+        alt: "A recording of the manager dashboard prototype: team performance, a card for each direct report, and the 1:1 prep for one of them",
+        notes: {
+          left: "View 1:1 direct report pulse health",
+          right: "Strengths, motivators and blockers involved",
+          bottom: ["Manager dashboard"],
+        },
+      },
+      {
+        tag: "v2",
+        comment:
+          "The 1:1 prep inside Microsoft Teams, as a concept. Coach Bo nudges the manager shortly before the meeting, and the calendar invite carries the report’s progress toward their goals, their check-in pulse, strengths, motivators, blockers and suggested talking points. The people and figures are sample data.",
+        src: "/images/criteria/rollout/teams-1on1.mp4",
+        ratio: "16 / 10",
+        poster: "/images/criteria/rollout/teams-1on1-poster.jpg",
+        alt: "A recording of the Teams concept: a calendar with a 1:1, a Check-Ins notification before it, the invite with goal progress, and the full 1:1 prep",
+        notes: {
+          left: "Proactively meeting managers where their 1:1 happens",
+          right: "Preparing managers with the information needed to provide feedback",
+          bottom: ["Calendar invite in Microsoft Teams"],
         },
       },
     ],
