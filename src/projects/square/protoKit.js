@@ -360,7 +360,8 @@ export function PhonePrototype({ label, first, screens, script }) {
             await sleep(900);
           }
           if (step.go) {
-            setLayers((ls) => [{ ...ls[ls.length - 1], leaving: step.how }, { key: uid++, screen: step.go, how: step.how, scroll: 0 }]);
+            const key = uid++;
+            setLayers((ls) => [{ ...ls[ls.length - 1], leaving: step.how }, { key, screen: step.go, how: step.how, scroll: 0 }]);
             await sleep(MOVE_MS + 40);
             setLayers((ls) => ls.slice(-1));
           }
