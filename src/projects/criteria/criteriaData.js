@@ -25,7 +25,6 @@ export const CRITERIA_NAV = [
     items: [
       { id: "overview", label: "Overview" },
       { id: "context", label: "Context" },
-      { id: "criteria-context", label: "Criteria Company Context" },
       { id: "strategy", label: "Product Strategy" },
       { id: "principles", label: "Design Principles" },
       { id: "roles", label: "Who We Designed For" },
@@ -44,7 +43,7 @@ export const CRITERIA_NAV = [
       { id: "design-system", label: "Design System" },
       { id: "merchandising", label: "In-Product Merchandising" },
       { id: "system", label: "System Before + After" },
-      { id: "edge-cases", label: "Overview + Edge Cases" },
+      { id: "edge-cases", label: "Edge Cases" },
       { id: "heuristic-audit", label: "Heuristic Audit" },
       { id: "impact", label: "Impact" },
     ],
@@ -79,15 +78,6 @@ export const CRITERIA_BLOCKS = [
     src: "/images/criteria/og_check-ins.png",
     alt: "The elements that go into the Check-Ins experience",
     bare: true,
-  },
-  {
-    id: "criteria-context",
-    variant: "side-to-side",
-    eyebrow: "Criteria company context",
-    body: [
-      "Criteria Corp is known for pre-hire assessments that measure cognitive aptitude, personality and skills. Develop is its post-hire suite, and TEAMscan, inside Develop, is a five-minute anonymous survey that teams retake about once a quarter to see how well they work together across 17 dimensions of team effectiveness.",
-      "Weekly Check-Ins fills the space between them. TEAMscan reads how a team works together each quarter; Check-Ins listens every week, and pre-hire assessments bring each employee’s strengths and motivators into the conversation. Together they cover the employee lifecycle: hire, listen, develop.",
-    ],
   },
   {
     id: "strategy",
@@ -597,15 +587,6 @@ export const CRITERIA_BLOCKS = [
   },
   {
     id: "edge-cases",
-    variant: "side-to-side",
-    eyebrow: "Product overview",
-    body: [
-      "Weekly Check-Ins is an AI coaching product inside Criteria Develop, built for mid-market companies of 200 to 2,000 people. At that size a CHRO leads a small People team that can’t see what’s happening across a growing layer of managers, and finds out about burnout and flight risk too late.",
-      "Each week Coach Bo asks employees three questions in a short conversation, and Check-Ins turns the answers into what each role needs: 1:1 prep for managers and a weekly digest of team health, burnout trends and wins for leaders and the CHRO. A personal Career History for individual contributors is the proposed next step.",
-      "Access follows the HRIS org chart, so each person sees only the teams that roll up to them, with no one in HR setting it up by hand. Pre-hire assessments bring each employee’s strengths and motivators into 1:1 prep, and TEAMscan stays the quarterly read on how a team works together.",
-    ],
-  },
-  {
     variant: "side-to-side",
     eyebrow: "Edge cases for mid-market customers",
     lead: "Mid-market companies of 200 to 2,000 people grow, re-org and hire in waves, with a People team of a few people, so every state has to hold up when the data is missing, thin or changing.",
