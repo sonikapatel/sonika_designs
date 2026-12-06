@@ -267,7 +267,6 @@ export const CRITERIA_BLOCKS = [
     body: [
       "One of the most important challenges surfaced during the first iteration: the sentiment-analysis scores did not always accurately reflect employee performance. For a manager deciding how to coach a direct report, an inaccurate signal can quickly undermine confidence in the entire experience.",
       "Rather than treating sentiment scores as objective answers, I focused on helping managers understand the signals, interpret them in context, and confidently decide when to act. Trust became a core design principle for Check-Ins: every coaching signal needed to feel grounded enough to inform a conversation, not simply present a score. The goal was to move managers from “What does this score mean?” to “What should I do with this information?”",
-      "I led a generative research study alongside a card sorting exercise with managers across domains and levels of leadership, to understand which information managers prioritize in 1:1s with their direct reports.",
     ],
   },
   {
