@@ -138,11 +138,6 @@ export const ROLLOUT_BLOCKS = [
      study, with the same copy and the same findings. */
   {
     id: "manager-research",
-    variant: "default",
-    eyebrow: "What managers prioritize",
-    body: "I led a generative research study alongside a card sorting exercise with managers across domains and levels of leadership, to understand which information managers prioritize in 1:1s with their direct reports.",
-  },
-  {
     variant: "card-sort",
   },
   {
