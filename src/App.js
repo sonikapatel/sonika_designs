@@ -28,8 +28,15 @@ export default function App() {
           path="/projects/honeybee-health"
           element={<Navigate to="/projects/hbh-3" replace />}
         />
-        <Route path="/projects/criteria" element={<CriteriaPage />} />
-        <Route path="/projects/criteria-rollout" element={<RolloutPage />} />
+        {/* The new Weekly Check-Ins case study is the Criteria page the home card opens.
+            The earlier version stays reachable at criteria-original, and the path the
+            new one was first published at keeps working. */}
+        <Route path="/projects/criteria" element={<RolloutPage />} />
+        <Route path="/projects/criteria-original" element={<CriteriaPage />} />
+        <Route
+          path="/projects/criteria-rollout"
+          element={<Navigate to="/projects/criteria" replace />}
+        />
         <Route path="/projects/fika" element={<FikaPage />} />
         <Route path="/projects/square" element={<SquarePage />} />
         <Route path="/projects/homease" element={<HomeasePage />} />
