@@ -6,6 +6,8 @@
 
 export const ROLLOUT = {
   slug: "criteria-rollout",
+  /* The home card that opens /projects/criteria; its tile is this page's header. */
+  tile: "criteria",
   company: "Criteria",
   title: "Criteria",
   subtitle: "Enabling managers to have insight into their team performance",
