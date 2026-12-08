@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useRef, useCallback } from "react"
 import { Link } from "react-router-dom";
 import Carousel from "./Carousel";
 import CardDeck, { splitLead } from "./CardDeck";
+import { ProjectTile, findProjectCard } from "../../Home";
 import "./caseStudy.css";
 
 /* ─────────────────────────────────────────────────────────────
@@ -555,6 +556,9 @@ export default function CaseStudyPage({ meta, nav, blocks, custom }) {
     [nav]
   );
   const [activeId, goTo] = useScrollSpy(anchorIds);
+  /* The home card that opens this page (by `meta.tile`, else the page's slug)
+     supplies the page's title, subtitle and header art. */
+  const card = findProjectCard(meta.tile || meta.slug);
 
   function handleUnlock(value, onError) {
     if (value === meta.protected) {
@@ -575,10 +579,19 @@ export default function CaseStudyPage({ meta, nav, blocks, custom }) {
 
         <main className="cs-main">
           <header className="cs-page-head">
-            <h1 className="cs-page-title">{meta.title}</h1>
-            {meta.subtitle && <p className="cs-page-subtitle">{meta.subtitle}</p>}
+            <h1 className="cs-page-title">{card ? card.company : meta.title}</h1>
+            {(card ? card.description : meta.subtitle) && (
+              <p className="cs-page-subtitle">{card ? card.description : meta.subtitle}</p>
+            )}
           </header>
 
+          {card ? (
+            /* The project's home tile, wider and playing on its own, so the page
+               opens on the same artwork, name and line as the card that led here. */
+            <div className="cs-hero cs-hero--tile">
+              <ProjectTile {...card} aspect={card.heroAspect || 16 / 9} autoplay />
+            </div>
+          ) : (
           <div
             className={`cs-hero${meta.hero.bleed ? " cs-hero--bleed" : ""}`}
             style={
@@ -612,6 +625,7 @@ export default function CaseStudyPage({ meta, nav, blocks, custom }) {
               <img src={meta.hero.image} alt={meta.hero.alt} />
             )}
           </div>
+          )}
 
           <div className="cs-blocks">
             {blocks.map((block, i) => (

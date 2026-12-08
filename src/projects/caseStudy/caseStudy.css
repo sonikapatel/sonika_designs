@@ -164,18 +164,20 @@
   margin-bottom: 48px;
 }
 
+/* Every project's name is set the way Square's was: large and bold, the
+   description close beneath it on one line where it fits. */
 .cs-page-title {
   font-family: inherit;
-  font-size: 19px;
-  font-weight: 500;
-  line-height: 1.6;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 0.95;
   color: var(--cs-accent);
   margin: 0;
 }
 
 .cs-page-subtitle {
-  margin: 20px 0 0;
-  max-width: 400px;
+  margin: 12px 0 0;
+  max-width: none;
   font-size: 15px;
   line-height: 1.6;
   color: var(--cs-body);
@@ -190,7 +192,7 @@
   margin: 0 0 96px;
 }
 
-.cs-hero img {
+.cs-hero:not(.cs-hero--tile) img {
   display: block;
   width: 100%;
   height: auto;
@@ -1456,4 +1458,29 @@
   .cs-deck-inner {
     padding: 24px;
   }
+}
+
+/* The project's home tile as the page header (ProjectTile in Home.js): the same
+   artwork, logo and motion, wider than the square card. It brings its own ground. */
+.cs-hero--tile {
+  padding: 0;
+  background: none;
+}
+
+.cs-hero--tile .home-card-tile {
+  border: none;
+  border-radius: var(--cs-radius);
+}
+
+/* The card's hover zoom is a cue to click; the header isn't a link. */
+.cs-hero--tile .home-card-zoom {
+  transform: none !important;
+}
+
+/* Coach Bo's square screen stays square, centered under the logo band. */
+.cs-hero--tile .cbo-fit {
+  left: 50%;
+  right: auto;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
 }

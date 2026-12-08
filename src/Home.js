@@ -293,7 +293,7 @@ const DOMAINS = ["AI", "Fintech", "Enterprise", "Healthcare", "Consumer"];
    the same way: a soft diagonal from a lighter to a deeper shade of that hue. */
 const tone = (light, base, deep) => `linear-gradient(160deg, ${light} 0%, ${base} 55%, ${deep} 100%)`;
 
-const CARDS = {
+export const CARDS = {
   Products: [
     {
       company: "Criteria",
@@ -448,6 +448,8 @@ const CARDS = {
         radius: "8.36% / 3.86%",
       },
       slug: "homease",
+      /* In the case study header the wide art shows whole, at its own shape. */
+      heroAspect: 1354 / 556,
       domains: ["Consumer"],
       fullWidth: true,
     },
@@ -469,6 +471,8 @@ const CARDS = {
         radius: "8.36% / 3.86%",
       },
       slug: "intake",
+      /* In the case study header the wide art shows whole, at its own shape. */
+      heroAspect: 1354 / 556,
       domains: ["Healthcare", "Consumer"],
       fullWidth: true,
     },
@@ -816,18 +820,21 @@ export default function Home() {
    tile (18px on a 480px card), whatever radius its artwork was exported with. */
 const PANEL_RADIUS = 0.0375;
 
-/* Places a board so the box [x, y, w, h] inside it fits a square tile, centered,
-   inset by `pad` (a fraction of the tile) on the box's longer side. */
-function frameStyle([boardW, boardH, x, y, w, h], pad = 0.08, top = pad) {
-  /* The box fits the area left under `top`, centered in it. */
-  const fit = Math.min((1 - 2 * pad) / w, (1 - top - pad) / h);
+/* Places a board so the box [x, y, w, h] inside it fits the tile, centered,
+   inset by `pad` (a fraction of the tile's height) on the box's longer side.
+   `aspect` is the tile's width / height: 1 on the home page, wider in a case
+   study header, where the side inset stays the same in pixels as the top one. */
+function frameStyle([boardW, boardH, x, y, w, h], pad = 0.08, top = pad, aspect = 1) {
+  /* The box fits the area left under `top`, centered in it. Lengths are in units
+     of the tile's height, so the tile is `aspect` wide. */
+  const fit = Math.min((aspect - 2 * pad) / w, (1 - top - pad) / h);
   const pct = (n) => `${n * 100}%`;
   return {
     position: "absolute",
     maxWidth: "none",
-    width: pct(boardW * fit),
+    width: pct((boardW * fit) / aspect),
     height: pct(boardH * fit),
-    left: pct(0.5 - (x + w / 2) * fit),
+    left: pct((aspect / 2 - (x + w / 2) * fit) / aspect),
     top: pct(top + (1 - top - pad) / 2 - (y + h / 2) * fit),
   };
 }
@@ -1017,17 +1024,28 @@ const SCREEN_INSET = 0.08;
    screen starts lower: BRAND_TOP of the tile from the top edge, not the inset. */
 const BRAND_TOP = 0.2;
 
-function Framing({ screen, focus = 0, ground, fit, crop, bleed, brand, children }) {
+function Framing({ screen, focus = 0, ground, fit, crop, bleed, brand, aspect = 1, children }) {
   const top = brand ? BRAND_TOP : SCREEN_INSET;
-  const windowStyle = brand ? { top: `${BRAND_TOP * 100}%` } : undefined;
+  /* Side insets as a fraction of the width, so they match the top and bottom
+     insets in pixels on a tile wider than it is tall. */
+  const side = SCREEN_INSET / aspect;
+  const windowStyle =
+    aspect === 1
+      ? brand
+        ? { top: `${BRAND_TOP * 100}%` }
+        : undefined
+      : { top: `${top * 100}%`, left: `${side * 100}%`, ...(bleed ? {} : { right: `${side * 100}%` }) };
   if (screen && bleed) {
     /* Inset top, left and bottom; the screen runs off the tile's right edge. The
        screen's height fills the window. */
-    const [stillW, stillH, x, y, , h] = screen;
+    const [stillW, stillH, x, y, w, h] = screen;
     const tall = 1 - top - SCREEN_INSET;
-    const wide = 1 - SCREEN_INSET;
-    const pctX = (n) => `${(n / h) * (tall / wide) * 100}%`;
-    const pctY = (n) => `${(n / h) * 100}%`;
+    const wide = (1 - side) * aspect;
+    /* The screen's height fills the window; in a window wider than the screen
+       (a case study header), its width does instead and the bottom runs off. */
+    const scale = Math.max(tall / h, wide / w);
+    const pctX = (n) => `${((n * scale) / wide) * 100}%`;
+    const pctY = (n) => `${((n * scale) / tall) * 100}%`;
     return (
       <div className="home-card-ground" style={{ background: ground }}>
         <div className="home-card-window home-card-window--bleed" style={windowStyle}>
@@ -1046,7 +1064,7 @@ function Framing({ screen, focus = 0, ground, fit, crop, bleed, brand, children 
        screen is cropped to the window's shape, and `focus` slides the crop along
        whichever side has room to spare. */
     const [stillW, stillH, x, y, w, h] = screen;
-    const shape = (1 - 2 * SCREEN_INSET) / (1 - top - SCREEN_INSET);
+    const shape = ((1 - 2 * side) * aspect) / (1 - top - SCREEN_INSET);
     const cropW = Math.min(w, h * shape);
     const cropH = cropW / shape;
     const offX = focus * (w - cropW);
@@ -1070,7 +1088,7 @@ function Framing({ screen, focus = 0, ground, fit, crop, bleed, brand, children 
     const frame = (
       <div
         className={ground ? "home-card-frame home-card-frame--float" : "home-card-frame"}
-        style={frameStyle(fit, SCREEN_INSET, brand ? BRAND_TOP : undefined)}
+        style={frameStyle(fit, SCREEN_INSET, brand ? BRAND_TOP : undefined, aspect)}
       >
         {children}
       </div>
@@ -1096,14 +1114,18 @@ function Framing({ screen, focus = 0, ground, fit, crop, bleed, brand, children 
    autoplay as before; readers who ask for less motion keep the still. */
 const prefersStill = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function ProjectCard({ company, description, result, industry, accent, image, video, layer, house, noMotion, slug, fullWidth, crop, scene, screen, focus, ground, fit, bleed, logo, brandName }) {
-  const ref = useFadeIn();
+/* A project's tile artwork: the still on its colour ground with the logo along the
+   top, and the clip, layer or coded scene that plays over it. The home page shows
+   it square under each card's caption; a case study shows the same tile as its
+   header (CaseStudyPage), wider (`aspect`) and playing on its own (`autoplay`). */
+export function ProjectTile({ company, image, video, layer, house, noMotion, crop, scene, screen, focus, ground, fit, bleed, logo, brandName, playing: playingProp, aspect = 1, autoplay = false }) {
   const videoRef = useRef(null);
-  const [playing, setPlaying] = useState(false);
+  const [autoPlaying, setAutoPlaying] = useState(false);
+  const playing = autoplay ? autoPlaying : playingProp;
 
   useEffect(() => {
-    if (video && !canHover && !prefersStill()) setPlaying(true);
-  }, [video]);
+    if (autoplay && video && !prefersStill()) setAutoPlaying(true);
+  }, [autoplay, video]);
 
   useEffect(() => {
     const el = videoRef.current;
@@ -1116,21 +1138,16 @@ function ProjectCard({ company, description, result, industry, accent, image, vi
     }
   }, [playing]);
 
-  const start = () => {
-    if (canHover && !prefersStill()) setPlaying(true);
-  };
-  const stop = () => {
-    if (canHover) setPlaying(false);
-  };
-
-  /* A quiet tile with the copy underneath it: the description on the left, the
-     project name and industry as small tags on the right (.home-card-* in
-     index.css). The caption names the project, so the still's alt stays empty. */
   // Tiles on a colour ground (see `tone`) carry the project's logo along the top.
   const brand = Boolean(ground) || scene === "coach-bo";
+  /* On a wider tile the logo keeps its pixel inset from the left edge. */
+  const brandStyle = aspect === 1 ? undefined : { left: `${(8 / aspect).toFixed(3)}%` };
 
-  const tile = (
-    <div className={video || noMotion ? "home-card-tile" : "home-card-tile home-card-tile--still"}>
+  return (
+    <div
+      className={video || noMotion ? "home-card-tile" : "home-card-tile home-card-tile--still"}
+      style={aspect === 1 ? undefined : { aspectRatio: aspect }}
+    >
       {/* The tile is square; the stage keeps the artwork's own proportions,
           fills the tile's height and crops the sides, so the clip and layer
           percentages below still line up with the still. */}
@@ -1138,7 +1155,7 @@ function ProjectCard({ company, description, result, industry, accent, image, vi
       {scene === "coach-bo" ? (
         <CoachBoCard />
       ) : (
-      <Framing screen={screen} focus={focus} ground={ground} fit={fit} crop={crop} bleed={bleed} brand={brand}>
+      <Framing screen={screen} focus={focus} ground={ground} fit={fit} crop={crop} bleed={bleed} brand={brand} aspect={aspect}>
       <img
         src={image}
         alt=""
@@ -1185,7 +1202,7 @@ function ProjectCard({ company, description, result, industry, accent, image, vi
       {/* The project's logo in white on the colour, outside the zoom so it holds still.
           Projects without a logo file set their name in white instead. */}
       {brand && (
-        <div className="home-card-brand" aria-hidden="true">
+        <div className="home-card-brand" aria-hidden="true" style={brandStyle}>
           {logo ? (
             <img src={logo.src} alt="" style={{ aspectRatio: logo.aspect }} />
           ) : (
@@ -1195,6 +1212,33 @@ function ProjectCard({ company, description, result, industry, accent, image, vi
       )}
     </div>
   );
+}
+
+/* The home card for a project, found by the slug its case study opens at. */
+export function findProjectCard(slug) {
+  return [...CARDS.Products, ...CARDS.Playground].find((card) => card.slug === slug);
+}
+
+function ProjectCard(props) {
+  const { company, description, result, industry, accent, video, slug, fullWidth } = props;
+  const ref = useFadeIn();
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    if (video && !canHover && !prefersStill()) setPlaying(true);
+  }, [video]);
+
+  const start = () => {
+    if (canHover && !prefersStill()) setPlaying(true);
+  };
+  const stop = () => {
+    if (canHover) setPlaying(false);
+  };
+
+  /* A quiet tile with the copy underneath it: the description on the left, the
+     project name and industry as small tags on the right (.home-card-* in
+     index.css). The caption names the project, so the still's alt stays empty. */
+  const tile = <ProjectTile {...props} playing={playing} />;
 
   const caption = (
     <div className="home-card-caption">
