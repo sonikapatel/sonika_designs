@@ -1038,11 +1038,14 @@ function Framing({ screen, focus = 0, ground, fit, crop, bleed, brand, aspect = 
   if (screen && bleed) {
     /* Inset top, left and bottom; the screen runs off the tile's right edge. The
        screen's height fills the window. */
-    const [stillW, stillH, x, y, , h] = screen;
+    const [stillW, stillH, x, y, w, h] = screen;
     const tall = 1 - top - SCREEN_INSET;
     const wide = (1 - side) * aspect;
-    const pctX = (n) => `${(n / h) * (tall / wide) * 100}%`;
-    const pctY = (n) => `${(n / h) * 100}%`;
+    /* The screen's height fills the window; in a window wider than the screen
+       (a case study header), its width does instead and the bottom runs off. */
+    const scale = Math.max(tall / h, wide / w);
+    const pctX = (n) => `${((n * scale) / wide) * 100}%`;
+    const pctY = (n) => `${((n * scale) / tall) * 100}%`;
     return (
       <div className="home-card-ground" style={{ background: ground }}>
         <div className="home-card-window home-card-window--bleed" style={windowStyle}>
