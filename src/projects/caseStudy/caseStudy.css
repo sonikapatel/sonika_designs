@@ -190,7 +190,7 @@
   margin: 0 0 96px;
 }
 
-.cs-hero img {
+.cs-hero:not(.cs-hero--tile) img {
   display: block;
   width: 100%;
   height: auto;
