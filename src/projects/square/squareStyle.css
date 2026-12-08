@@ -2,32 +2,6 @@
 (2026 Resume / Portfolio). Scoped to this page only; the other case studies keep
 the shared layout in caseStudy/caseStudy.css. */
 
-/* Page head: a bold 32px title with the subtitle on one line under it. */
-.cs-page[data-project="square"] .cs-page-title {
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 0.95;
-}
-
-/* Square's logo mark sits right beside the title, at its cap height. */
-.cs-page[data-project="square"] .sq-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.cs-page[data-project="square"] .sq-logo {
-  flex: none;
-  width: 0.8em;
-  height: 0.8em;
-  color: #231f20;
-}
-
-.cs-page[data-project="square"] .cs-page-subtitle {
-  margin-top: 12px;
-  max-width: none;
-}
-
 /* Tighter rhythm: 40px between sections instead of 96px. */
 .cs-page[data-project="square"] .cs-hero {
   margin-bottom: 40px;

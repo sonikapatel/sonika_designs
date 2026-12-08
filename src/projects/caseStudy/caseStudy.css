@@ -164,18 +164,20 @@
   margin-bottom: 48px;
 }
 
+/* Every project's name is set the way Square's was: large and bold, the
+   description close beneath it on one line where it fits. */
 .cs-page-title {
   font-family: inherit;
-  font-size: 19px;
-  font-weight: 500;
-  line-height: 1.6;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 0.95;
   color: var(--cs-accent);
   margin: 0;
 }
 
 .cs-page-subtitle {
-  margin: 20px 0 0;
-  max-width: 400px;
+  margin: 12px 0 0;
+  max-width: none;
   font-size: 15px;
   line-height: 1.6;
   color: var(--cs-body);
