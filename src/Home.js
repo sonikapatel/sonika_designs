@@ -1035,17 +1035,47 @@ function Framing({ screen, focus = 0, ground, fit, crop, bleed, brand, aspect = 
         ? { top: `${BRAND_TOP * 100}%` }
         : undefined
       : { top: `${top * 100}%`, left: `${side * 100}%`, ...(bleed ? {} : { right: `${side * 100}%` }) };
+  if (screen && bleed && aspect !== 1) {
+    /* In a case study header the whole screen shows, fitted inside the insets and
+       centered, like the other projects' screens, rather than cropped off the edges. */
+    const [stillW, stillH, x, y, w, h] = screen;
+    const availW = aspect - 2 * SCREEN_INSET;
+    const availH = 1 - top - SCREEN_INSET;
+    const scale = Math.min(availW / w, availH / h);
+    const winW = w * scale;
+    const winH = h * scale;
+    const pct = (n) => `${n * 100}%`;
+    return (
+      <div className="home-card-ground" style={{ background: ground }}>
+        <div
+          className="home-card-window"
+          style={{
+            left: pct((aspect - winW) / 2 / aspect),
+            top: pct(top + (availH - winH) / 2),
+            width: pct(winW / aspect),
+            height: pct(winH),
+            right: "auto",
+            bottom: "auto",
+          }}
+        >
+          <div
+            className="home-card-frame"
+            style={{ width: pct(stillW / w), height: pct(stillH / h), left: pct(-x / w), top: pct(-y / h) }}
+          >
+            {children}
+          </div>
+        </div>
+      </div>
+    );
+  }
   if (screen && bleed) {
     /* Inset top, left and bottom; the screen runs off the tile's right edge. The
        screen's height fills the window. */
-    const [stillW, stillH, x, y, w, h] = screen;
+    const [stillW, stillH, x, y, , h] = screen;
     const tall = 1 - top - SCREEN_INSET;
     const wide = (1 - side) * aspect;
-    /* The screen's height fills the window; in a window wider than the screen
-       (a case study header), its width does instead and the bottom runs off. */
-    const scale = Math.max(tall / h, wide / w);
-    const pctX = (n) => `${((n * scale) / wide) * 100}%`;
-    const pctY = (n) => `${((n * scale) / tall) * 100}%`;
+    const pctX = (n) => `${(n / h) * (tall / wide) * 100}%`;
+    const pctY = (n) => `${(n / h) * 100}%`;
     return (
       <div className="home-card-ground" style={{ background: ground }}>
         <div className="home-card-window home-card-window--bleed" style={windowStyle}>
