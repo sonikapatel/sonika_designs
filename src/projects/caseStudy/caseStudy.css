@@ -1534,3 +1534,21 @@
   aspect-ratio: 1;
   transform: translateX(-50%);
 }
+
+/* One heading-to-content distance everywhere: 12px under a section eyebrow.
+   Some containers space their other children wider, so the eyebrow pulls the
+   difference back (container gap - 12px). */
+.cs-v-stats > .cs-eyebrow {
+  margin-bottom: -8px; /* gap 20px */
+}
+
+.cs-v-three > .cs-eyebrow,
+.cs-principles > .cs-eyebrow {
+  margin-bottom: -4px; /* gap 16px */
+}
+
+.hm-stack > .cs-eyebrow,
+.in-stack > .cs-eyebrow,
+.st-wrap > .cs-eyebrow {
+  margin-bottom: -12px; /* gap 24px */
+}

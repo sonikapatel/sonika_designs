@@ -2,15 +2,6 @@
 (2026 Resume / Portfolio). Scoped to this page only; the other case studies keep
 the shared layout in caseStudy/caseStudy.css. */
 
-/* Tighter rhythm: 40px between sections instead of 96px. */
-.cs-page[data-project="square"] .cs-hero {
-  margin-bottom: 40px;
-}
-
-.cs-page[data-project="square"] .cs-block {
-  margin-bottom: 40px;
-}
-
 /* One heading style for every section. */
 .cs-page[data-project="square"] .cs-eyebrow {
   font-size: 20px;
@@ -154,6 +145,10 @@ the slide and the arrows last. The slide count is dropped. */
 /* Impact: the three stats in one rounded, outlined card. */
 .cs-page[data-project="square"] .sq-impact .cs-v-stats {
   gap: 19px;
+}
+
+.cs-page[data-project="square"] .sq-impact .cs-v-stats > .cs-eyebrow {
+  margin-bottom: -7px; /* keeps the heading 12px from its content */
 }
 
 .cs-page[data-project="square"] .sq-impact .cs-stat-row {
