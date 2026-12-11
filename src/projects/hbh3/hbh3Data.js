@@ -65,7 +65,7 @@ export const HBH3_BLOCKS = [
   {
     id: "initial-assumptions",
     variant: "header",
-    eyebrow: "Nectar: an e-prescription tool for women’s health providers",
+    eyebrow: "Nectar:\nan e-prescription tool for women’s health providers",
     body: "Producing Nectar was halted given EHR integration would be a limiting factor for prescribers to switch to a tool like Nectar, uncovered through persistent research with clinicians. Aside from the core user experience, we instead created an opportunity for providers to see prescription data they’ve sent to Honeybee Health.",
   },
   {

@@ -19,6 +19,8 @@
 .cs-page {
   --cs-accent: #202020;
   --cs-body: #555;
+  /* Subheaders inside a section: dark grey that still clears 4.5:1 with room. */
+  --cs-subhead: #4a4a4a;
   --cs-rule: #f0f0f0;
   --cs-dark: #273142;
   /* The light ground media sits on, in place of the old dark card. */
@@ -1562,6 +1564,19 @@
 }
 
 /* ── Section headings ──
-   Every case study header is 20px, section openers included. Sections flow on
-   from one another with no dividing rule: the 96px gap and the heading mark the
-   change. */
+   Every heading is set in one dark grey (#4a4a4a, 8.9:1 on white) so it reads as
+   part of the page's flow rather than a break in it. The heading that opens each
+   navigable section (Overview, Outcomes…) is 20px; headings inside a section are
+   16px. Sections flow on from one another with no dividing rule: the 96px gap
+   and the heading mark the change. */
+.cs-eyebrow {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--cs-subhead);
+}
+
+.cs-block[id] > :first-child > .cs-eyebrow:first-child,
+.cs-block[id] .sq-number + .cs-eyebrow {
+  font-size: 20px;
+  line-height: 1.4;
+}
