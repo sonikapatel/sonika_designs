@@ -270,7 +270,7 @@
 /* ── Section variants ── */
 
 .cs-eyebrow {
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 400;
   line-height: 1.4;
   letter-spacing: -0.015em;
@@ -1509,25 +1509,7 @@
 
 .cs-deck-dots span.is-active {
   width: 28px;
-  background: #dcdcdc;
-}
-
-/* The active dot fills over the time a card holds the front. */
-.cs-deck-dots span.is-active:not(:has(.cs-deck-timer)) {
   background: var(--cs-accent);
-}
-
-.cs-deck-timer {
-  position: absolute;
-  inset: 0;
-  background: var(--cs-accent);
-  transform-origin: left;
-  animation: cs-deck-fill 5200ms linear forwards;
-}
-
-@keyframes cs-deck-fill {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
 }
 
 @media (max-width: 600px) {
@@ -1579,20 +1561,7 @@
   margin-bottom: -12px; /* gap 24px */
 }
 
-/* ── Section headings (after aleenahkhan.com/work/intel) ──
-   The heading that opens each navigable section is set large and light. Sections
-   flow on from one another with no dividing rule: the 96px gap and the heading
-   alone mark the change. Headings inside a section keep the smaller size. */
-.cs-block[id] > :first-child > .cs-eyebrow:first-child {
-  font-size: 32px;
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-
-@media (max-width: 767px) {
-  .cs-block[id] > :first-child > .cs-eyebrow:first-child {
-    font-size: 26px;
-  }
-}
+/* ── Section headings ──
+   Every case study header is 20px, section openers included. Sections flow on
+   from one another with no dividing rule: the 96px gap and the heading mark the
+   change. */

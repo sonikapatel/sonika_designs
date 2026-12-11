@@ -214,20 +214,10 @@ export const HBH3_BLOCKS = [
     ],
   },
   {
-    variant: "carousel",
-    label: "Order validation, v1 to v2",
-    slides: [
-      {
-        src: "/images/hbh3/dispensing-v1-validation.png",
-        alt: "v1 medication count validation with Keeper and Guardian tables side by side",
-        caption: "v1: Keeper and Guardian tables side by side, with a pass or fail mark per row and no way to resolve a mismatch in place.",
-      },
-      {
-        src: "/images/hbh3/dispensing-v2-validation.png",
-        alt: "v2 order validation with a progress bar and linked, mismatched and unlinked items",
-        caption: "v2: a progress bar across every step, and each row marked linked, mismatched or unlinked, with the fix one click away.",
-      },
-    ],
+    variant: "media",
+    src: "/images/hbh3/dispensing-v2-validation.png",
+    alt: "v2 order validation with a progress bar and linked, mismatched and unlinked items",
+    caption: "v2: a progress bar across every step, and each row marked linked, mismatched or unlinked, with the fix one click away.",
   },
   {
     id: "dispensing-testing",
