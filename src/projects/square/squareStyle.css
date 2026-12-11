@@ -135,7 +135,8 @@ the slide and the arrows last. The slide count is dropped. */
   display: none;
 }
 
-/* Impact: the three stats in one rounded, outlined card. */
+/* Impact: the three stats sit in a row like every other case study's, with no
+   outline around them. */
 .cs-page[data-project="square"] .sq-impact .cs-v-stats {
   gap: 19px;
 }
@@ -146,9 +147,6 @@ the slide and the arrows last. The slide count is dropped. */
 
 .cs-page[data-project="square"] .sq-impact .cs-stat-row {
   align-items: center;
-  padding: 16px;
-  border: 1px solid #cecece;
-  border-radius: 24px;
 }
 
 /* ── Workshop ── */
