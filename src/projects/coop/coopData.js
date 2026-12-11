@@ -100,7 +100,7 @@ export const COOP_BLOCKS = [
         actions: ["Process replacement card", "Review debit transaction history", "Process replacement card"],
       },
       {
-        name: "Erin",
+        name: "Morgan",
         title: "CO-OP Cards Specialist",
         type: "CO-OP representative",
         background: "Acts on behalf of a credit union representative",
