@@ -30,6 +30,7 @@ export const COOP_NAV = [
     items: [
       { id: "overview", label: "Overview" },
       { id: "problem", label: "Problem" },
+      { id: "original", label: "The Original Springboard" },
       { id: "audience", label: "The Audience" },
       { id: "principles", label: "Design Principles" },
     ],
@@ -75,6 +76,27 @@ export const COOP_BLOCKS = [
     eyebrow:
       "Credit unions are constrained by a card-centric model that prevents a holistic understanding of members’ financial relationships.",
     body: "Our team interviewed credit union representatives across the country to understand their workflows and pain points. We focused on Springboard, a software platform used by credit union staff to serve their members. Originally built by developers in the 1990s, the legacy system presented several challenges. Representatives struggled with a product-centric interface that made it difficult to see a member’s complete financial picture. In addition, the application was slow to load, hindering their ability to provide timely support.",
+  },
+  {
+    id: "original",
+    variant: "default",
+    eyebrow: "The original Springboard",
+    body: "The original Springboard was organized around the card rather than the member. Each screen, like the Account Information view below, packed every field for a single card into dense tables, so representatives pieced together a member’s situation field by field while the member waited on the phone.",
+  },
+  {
+    variant: "media",
+    src: "/images/coop/springboard-original.jpg",
+    alt: "The original Springboard Account Information screen: dense tables of balance, account, payment and delinquency fields for a single test card",
+    caption: "The original Springboard: one card’s account information, shown here with a test account.",
+  },
+  {
+    variant: "three-column",
+    eyebrow: "Three issues the redesign addressed",
+    columns: [
+      "Member centricity: screens were organized by card and product, so representatives couldn’t see a member’s full financial relationship in one place. The redesign put the member at the center, with every product they hold on one overview.",
+      "Disparate systems: member details, notes and memos lived in separate systems and screens, like Springboard notes and FD memos, so answering one call meant jumping between them. The redesign brought that information into a single view.",
+      "Slow performance: the application was slow to load, which kept members waiting. With representatives serving 50-100 members a day, the redesign prioritized speed in high-volume service flows, cutting time spent per member by 28%.",
+    ],
   },
   {
     id: "audience",
