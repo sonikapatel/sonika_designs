@@ -200,6 +200,7 @@ body.home-bg::before {
   color: #2A2A2A;
 }
 
+.home-intro-current,
 .home-intro-history {
   margin-top: 12px;
 }

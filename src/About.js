@@ -100,7 +100,7 @@ export default function About() {
             Hello <span className="wave-emoji" role="img" aria-label="waving hand">👋🏼</span> I'm Sonika.
           </h1>
           <p style={textStyles.lead}>
-            Outside of work, you can find me playing my tennis or soccer to playing the keyboard. Hover around the clock to see what I'm up to throughout the day!
+            Currently designing agentic deals intake platform at WWT. Outside of work, you can find me playing my tennis or soccer to playing the keyboard. Hover around the clock to see what I'm up to throughout the day!
           </p>
         </div>
 

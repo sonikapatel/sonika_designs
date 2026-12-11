@@ -287,18 +287,3 @@ the sticky notes stay readable. */
   }
 }
 
-/* Numbered sections (01, 02) open with the same large, light heading as every
-   other section; the number sits above it like a label. */
-.cs-page[data-project="square"] .cs-block[id] .sq-number + .cs-eyebrow {
-  font-size: 32px;
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-
-@media (max-width: 767px) {
-  .cs-page[data-project="square"] .cs-block[id] .sq-number + .cs-eyebrow {
-    font-size: 26px;
-  }
-}

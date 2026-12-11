@@ -217,9 +217,7 @@ export default function CardDeck({ items, label, tint }) {
           </div>
           <div className="cs-deck-dots" aria-hidden="true">
             {items.map((_, i) => (
-              <span key={i} className={i === index ? "is-active" : ""}>
-                {i === index && playing && <i key={index} className="cs-deck-timer" />}
-              </span>
+              <span key={i} className={i === index ? "is-active" : ""} />
             ))}
           </div>
         </div>
