@@ -18,7 +18,7 @@
 
 .cs-page {
   --cs-accent: #202020;
-  --cs-body: #6a6a6a;
+  --cs-body: #555;
   --cs-rule: #f0f0f0;
   --cs-dark: #273142;
   /* The light ground media sits on, in place of the old dark card. */
@@ -28,7 +28,9 @@
   --cs-media-ground: #000;
   /* One corner radius for every container and piece of media across the case
      studies, so cards, recordings and stills all share the same edge. */
-  --cs-radius: 4px;
+  --cs-radius: 16px;
+  /* The dot that marks labels (page kicker), after aleenahkhan.com/work/intel. */
+  --cs-dot: #e9a514;
   background: #fff;
   color: #202020;
   min-height: 100vh;
@@ -148,6 +150,7 @@
 .cs-nav-link.is-active {
   color: var(--cs-accent);
   border-left-color: var(--cs-accent);
+  box-shadow: inset 1px 0 0 var(--cs-accent);
 }
 
 /* The 4px rail only renders on the active item, so inactive labels keep the 12px
@@ -168,23 +171,43 @@
   margin-bottom: 48px;
 }
 
-/* Every project's name is set the way Square's was: large and bold, the
-   description close beneath it on one line where it fits. */
+/* Page head: a small dot label names the project, and its one-line description
+   is the headline, large and light (after aleenahkhan.com/work/intel). */
+.cs-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--cs-body);
+}
+
+.cs-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cs-dot);
+}
+
 .cs-page-title {
   font-family: inherit;
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 0.95;
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
   color: var(--cs-accent);
+  text-wrap: balance;
   margin: 0;
 }
 
-.cs-page-subtitle {
-  margin: 12px 0 0;
-  max-width: none;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--cs-body);
+@media (max-width: 767px) {
+  .cs-page-title {
+    font-size: 32px;
+  }
 }
 
 .cs-hero {
@@ -256,7 +279,7 @@
 }
 
 .cs-prose {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
   color: var(--cs-body);
   margin: 0;
@@ -392,10 +415,17 @@
 .cs-stat {
   flex: 1 1 0;
   min-width: 0;
+  padding: 20px 20px 22px;
+  border-radius: var(--cs-radius);
+  background: var(--cs-ground);
+}
+
+.cs-stat-row {
+  gap: 12px;
 }
 
 .cs-stat-value {
-  font-size: 32px;
+  font-size: 40px;
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -1551,4 +1581,39 @@
 .in-stack > .cs-eyebrow,
 .st-wrap > .cs-eyebrow {
   margin-bottom: -12px; /* gap 24px */
+}
+
+/* ── Section headings and rules (after aleenahkhan.com/work/intel) ──
+   The heading that opens each navigable section is set large and light, and a
+   hairline sits halfway through the 96px gap before it. Headings inside a
+   section keep the smaller size. */
+.cs-block[id] > :first-child > .cs-eyebrow:first-child {
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.cs-blocks > .cs-block[id]:not(:first-child) {
+  margin-top: -48px;
+  padding-top: 48px;
+  border-top: 1px solid #e6e6e6;
+}
+
+/* A product label (Honeybee's VRPH, Dispensing) already opens the group below it. */
+.cs-blocks > .cs-block:has(.cs-product-header) + .cs-block[id] {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+@media (max-width: 767px) {
+  .cs-block[id] > :first-child > .cs-eyebrow:first-child {
+    font-size: 26px;
+  }
+  .cs-blocks > .cs-block[id]:not(:first-child) {
+    margin-top: -32px;
+    padding-top: 32px;
+  }
 }

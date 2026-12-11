@@ -580,10 +580,15 @@ export default function CaseStudyPage({ meta, nav, blocks, custom }) {
 
         <main className="cs-main">
           <header className="cs-page-head">
-            <h1 className="cs-page-title">{card ? card.company : meta.title}</h1>
-            {(card ? card.description : meta.subtitle) && (
-              <p className="cs-page-subtitle">{card ? card.description : meta.subtitle}</p>
-            )}
+            {/* A small dot label names the project; the one-line description is the
+                headline, set large and light. */}
+            <p className="cs-kicker">
+              <span className="cs-dot" aria-hidden="true" />
+              Case study / {card ? card.company : meta.title}
+            </p>
+            <h1 className="cs-page-title">
+              {(card ? card.description : meta.subtitle) || (card ? card.company : meta.title)}
+            </h1>
           </header>
 
           {card ? (
