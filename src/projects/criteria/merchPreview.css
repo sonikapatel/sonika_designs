@@ -25,8 +25,10 @@
   transition: background 0.15s ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.mx .mp-back:hover {
-  background: var(--mx-wash);
+@media (hover: hover) and (pointer: fine) {
+  .mx .mp-back:hover {
+    background: var(--mx-wash);
+  }
 }
 
 .mx .mp-back:active {
@@ -91,8 +93,10 @@
     transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.mx .mp-tab:hover:not(.is-on) {
-  border-color: #c9cfe3;
+@media (hover: hover) and (pointer: fine) {
+  .mx .mp-tab:hover:not(.is-on) {
+    border-color: #c9cfe3;
+  }
 }
 
 .mx .mp-tab:active {

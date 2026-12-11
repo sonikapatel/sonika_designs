@@ -2,22 +2,6 @@
 (2026 Resume / Portfolio). Scoped to this page only; the other case studies keep
 the shared layout in caseStudy/caseStudy.css. */
 
-/* Tighter rhythm: 40px between sections instead of 96px. */
-.cs-page[data-project="square"] .cs-hero {
-  margin-bottom: 40px;
-}
-
-.cs-page[data-project="square"] .cs-block {
-  margin-bottom: 40px;
-}
-
-/* One heading style for every section. */
-.cs-page[data-project="square"] .cs-eyebrow {
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.33;
-}
-
 .cs-page[data-project="square"] .cs-prose,
 .cs-page[data-project="square"] .cs-media-caption {
   text-align: left;
@@ -154,6 +138,10 @@ the slide and the arrows last. The slide count is dropped. */
 /* Impact: the three stats in one rounded, outlined card. */
 .cs-page[data-project="square"] .sq-impact .cs-v-stats {
   gap: 19px;
+}
+
+.cs-page[data-project="square"] .sq-impact .cs-v-stats > .cs-eyebrow {
+  margin-bottom: -7px; /* keeps the heading 12px from its content */
 }
 
 .cs-page[data-project="square"] .sq-impact .cs-stat-row {
@@ -296,5 +284,21 @@ the sticky notes stay readable. */
 
   .cs-page[data-project="square"] .sq-impact .cs-stat-row {
     align-items: stretch;
+  }
+}
+
+/* Numbered sections (01, 02) open with the same large, light heading as every
+   other section; the number sits above it like a label. */
+.cs-page[data-project="square"] .cs-block[id] .sq-number + .cs-eyebrow {
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+@media (max-width: 767px) {
+  .cs-page[data-project="square"] .cs-block[id] .sq-number + .cs-eyebrow {
+    font-size: 26px;
   }
 }
