@@ -143,11 +143,13 @@
   background: #fff;
 }
 
+/* The type pill sits under the name and title on every card: beside them, a long
+   label ("CO-OP representative") ran past the edge of a third-width card. */
 .co-persona-head {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: 10px;
 }
 
 .co-persona-name {
@@ -164,7 +166,7 @@
 }
 
 .co-tag {
-  flex: none;
+  max-width: 100%;
   padding: 3px 10px;
   border: 1px solid var(--cs-rule);
   border-radius: 999px;
