@@ -469,12 +469,12 @@
   gap: 20px;
 }
 
-/* Media sits on the light ground with a generous inset; the caption reads as page
-   copy below it. */
+/* Every image or recording that sits in a container gets the same 24px inset; the
+   caption reads as page copy below it. */
 .cs-media-frame {
   background: var(--cs-media-ground);
   border-radius: var(--cs-radius);
-  padding: 40px;
+  padding: 24px;
 }
 
 /* Stills that already sit on their own ground (the Check-Ins overview, the design
@@ -486,8 +486,8 @@
 
 .cs-media-frame > .cs-media-label {
   position: absolute;
-  top: 32px;
-  left: 32px;
+  top: 24px;
+  left: 24px;
   height: 28px;
   width: auto;
   pointer-events: none;
@@ -816,6 +816,8 @@
 
 .cs-carousel-slide {
   flex: 0 0 auto;
+  box-sizing: border-box;
+  padding: 24px;
   border-radius: var(--cs-radius);
   overflow: hidden;
   background: var(--cs-media-ground);
@@ -1350,18 +1352,12 @@
     gap: 12px;
   }
 
-  .cs-media-frame {
-    padding: 16px;
-  }
-
   /* Narrow frames: give the label its own row above the media. */
   .cs-media-frame--labelled {
-    padding-top: 56px;
+    padding-top: 64px;
   }
 
   .cs-media-frame > .cs-media-label {
-    top: 16px;
-    left: 16px;
     height: 24px;
   }
 
@@ -1583,10 +1579,10 @@
   margin-bottom: -12px; /* gap 24px */
 }
 
-/* ── Section headings and rules (after aleenahkhan.com/work/intel) ──
-   The heading that opens each navigable section is set large and light, and a
-   hairline sits halfway through the 96px gap before it. Headings inside a
-   section keep the smaller size. */
+/* ── Section headings (after aleenahkhan.com/work/intel) ──
+   The heading that opens each navigable section is set large and light. Sections
+   flow on from one another with no dividing rule: the 96px gap and the heading
+   alone mark the change. Headings inside a section keep the smaller size. */
 .cs-block[id] > :first-child > .cs-eyebrow:first-child {
   font-size: 32px;
   font-weight: 400;
@@ -1595,25 +1591,8 @@
   text-wrap: balance;
 }
 
-.cs-blocks > .cs-block[id]:not(:first-child) {
-  margin-top: -48px;
-  padding-top: 48px;
-  border-top: 1px solid #e6e6e6;
-}
-
-/* A product label (Honeybee's VRPH, Dispensing) already opens the group below it. */
-.cs-blocks > .cs-block:has(.cs-product-header) + .cs-block[id] {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: 0;
-}
-
 @media (max-width: 767px) {
   .cs-block[id] > :first-child > .cs-eyebrow:first-child {
     font-size: 26px;
-  }
-  .cs-blocks > .cs-block[id]:not(:first-child) {
-    margin-top: -32px;
-    padding-top: 32px;
   }
 }

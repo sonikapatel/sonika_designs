@@ -16,7 +16,7 @@
 .ft-stage {
   background: var(--cs-media-ground);
   border-radius: var(--cs-radius);
-  padding: 40px;
+  padding: 24px;
   display: flex;
   justify-content: center;
 }

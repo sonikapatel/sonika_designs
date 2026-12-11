@@ -655,6 +655,9 @@ export default function Home() {
             <p className="home-intro-lead">
               I'm an AI-native UX/UI designer who cares deeply about <strong>making genuinely valuable products for users</strong>. I bridge user research and product strategy to uncover the right problems and design thoughtful solutions. I've designed tools that help clinicians prescribe medications, small businesses get funding, credit unions experience intuitive software, and managers coach their teams.
             </p>
+            <p className="home-intro-lead home-intro-current">
+              Currently designing agentic deals intake platform at WWT.
+            </p>
             {/* Roles in order, with each company's wordmark standing in for its name. */}
             <p className="home-intro-lead home-intro-history">
               Previously{" "}
