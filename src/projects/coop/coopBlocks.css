@@ -83,7 +83,7 @@
   margin: auto;
   border-radius: 999px;
   background: var(--cs-rule);
-  transition: background 0.2s, width 0.2s;
+  transition: background-color 200ms ease, width 200ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .co-rotator-dot.is-active::before {
@@ -101,6 +101,23 @@
   font-weight: 600;
   color: var(--cs-body);
   cursor: pointer;
+  transition: border-color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .co-rotator-toggle:hover {
+    border-color: var(--cs-body);
+  }
+}
+
+.co-rotator-toggle:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .co-rotator-toggle:active {
+    transform: none;
+  }
 }
 
 .co-rotator-dot:focus-visible,

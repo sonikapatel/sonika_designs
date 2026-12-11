@@ -89,8 +89,10 @@
   opacity: 0.6;
 }
 
-.cs-back:hover {
-  color: var(--cs-accent);
+@media (hover: hover) and (pointer: fine) {
+  .cs-back:hover {
+    color: var(--cs-accent);
+  }
 }
 
 .cs-rule {
@@ -136,8 +138,10 @@
   transition: color 150ms ease, border-color 150ms ease;
 }
 
-.cs-nav-link:hover {
-  color: var(--cs-accent);
+@media (hover: hover) and (pointer: fine) {
+  .cs-nav-link:hover {
+    color: var(--cs-accent);
+  }
 }
 
 /* The active section darkens and takes its stretch of the rail. */
@@ -558,6 +562,11 @@
   }
 }
 
+.cs-expand-trigger:active > img {
+  transform: scale(0.99);
+  transition-duration: 120ms;
+}
+
 .cs-expand-trigger:focus-visible {
   outline: 2px solid var(--cs-accent);
   outline-offset: 3px;
@@ -622,6 +631,18 @@
   border-radius: var(--cs-radius);
 }
 
+.cs-lightbox-body > img,
+.cs-lightbox-body > video {
+  animation: cs-lightbox-media-in 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes cs-lightbox-media-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
 .cs-lightbox-caption {
   margin: 0;
   font-size: 14px;
@@ -647,6 +668,17 @@
   font-size: 24px;
   line-height: 1;
   cursor: pointer;
+  transition: background-color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.cs-lightbox-close:active {
+  transform: scale(0.94);
 }
 
 .cs-lightbox-close:focus-visible {
@@ -660,6 +692,18 @@
   }
   .cs-lightbox {
     animation: none;
+  }
+  /* Keep the fade, drop the scale. */
+  .cs-lightbox-body > img,
+  .cs-lightbox-body > video {
+    animation: cs-lightbox-in 200ms ease;
+  }
+  .cs-lightbox-close {
+    transition: background-color 150ms ease, opacity 150ms ease;
+  }
+  .cs-expand-trigger:active > img,
+  .cs-lightbox-close:active {
+    transform: none;
   }
 }
 
@@ -789,6 +833,12 @@
 
 .cs-carousel-arrows button:active:not(:disabled) {
   transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-carousel-arrows button:active:not(:disabled) {
+    transform: none;
+  }
 }
 
 .cs-carousel-arrows button:disabled {

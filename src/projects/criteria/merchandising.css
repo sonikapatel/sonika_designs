@@ -100,8 +100,10 @@
   color: #fff;
 }
 
-.mx .mx-btn--primary:hover {
-  background: #3443a8;
+@media (hover: hover) and (pointer: fine) {
+  .mx .mx-btn--primary:hover {
+    background: #3443a8;
+  }
 }
 
 .mx .mx-btn--navy {
@@ -109,8 +111,10 @@
   color: #fff;
 }
 
-.mx .mx-btn--navy:hover {
-  background: #1f2a74;
+@media (hover: hover) and (pointer: fine) {
+  .mx .mx-btn--navy:hover {
+    background: #1f2a74;
+  }
 }
 
 .mx .mx-btn--outline {
@@ -119,8 +123,10 @@
   border-color: var(--mx-primary);
 }
 
-.mx .mx-btn--outline:hover {
-  background: var(--mx-wash);
+@media (hover: hover) and (pointer: fine) {
+  .mx .mx-btn--outline:hover {
+    background: var(--mx-wash);
+  }
 }
 
 /* A soft pulse on Learn more until the walkthrough has been opened once. */
@@ -240,8 +246,10 @@
   transition: border-color 0.15s, color 0.15s;
 }
 
-.mx .mx-pill:hover {
-  border-color: var(--mx-primary);
+@media (hover: hover) and (pointer: fine) {
+  .mx .mx-pill:hover {
+    border-color: var(--mx-primary);
+  }
 }
 
 .mx .mx-pill.is-on {
@@ -396,8 +404,10 @@
   transition: background 0.15s ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.mx .mx-close:hover {
-  background: var(--mx-wash);
+@media (hover: hover) and (pointer: fine) {
+  .mx .mx-close:hover {
+    background: var(--mx-wash);
+  }
 }
 
 .mx-modal-body {
@@ -501,8 +511,10 @@
   transition: background 0.2s, transform 0.2s;
 }
 
-.mx .mx-dot-btn:hover {
-  background: #aab2d6;
+@media (hover: hover) and (pointer: fine) {
+  .mx .mx-dot-btn:hover {
+    background: #aab2d6;
+  }
 }
 
 .mx .mx-dot-btn.is-on {
@@ -523,8 +535,10 @@
   transition: background 0.15s ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.mx .mx-icon-btn:hover {
-  background: var(--mx-wash);
+@media (hover: hover) and (pointer: fine) {
+  .mx .mx-icon-btn:hover {
+    background: var(--mx-wash);
+  }
 }
 
 .mx .mx-icon-btn--solid {
@@ -532,8 +546,10 @@
   color: #fff;
 }
 
-.mx .mx-icon-btn--solid:hover {
-  background: #3443a8;
+@media (hover: hover) and (pointer: fine) {
+  .mx .mx-icon-btn--solid:hover {
+    background: #3443a8;
+  }
 }
 
 /* ── Toast ── */
