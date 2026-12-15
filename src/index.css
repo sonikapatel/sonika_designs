@@ -200,9 +200,99 @@ body.home-bg::before {
   color: #2A2A2A;
 }
 
+.home-intro-rotator,
 .home-intro-current,
 .home-intro-history {
   margin-top: 12px;
+}
+
+/* Rotating end of "I've designed tools that help…". */
+.home-intro-rotator {
+  position: relative;
+}
+
+.home-rotator-full {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.home-rotator-phrases {
+  display: inline-grid;
+  vertical-align: top;
+}
+
+.home-rotator-phrase {
+  grid-area: 1 / 1;
+  font-weight: 500;
+  color: #2A2A2A;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: none;
+}
+
+.home-rotator-phrase.is-active {
+  opacity: 1;
+  transform: none;
+  transition: opacity 300ms var(--ease-out) 120ms, transform 300ms var(--ease-out) 120ms;
+}
+
+.home-rotator-phrase.is-leaving {
+  transform: translateY(-8px);
+  transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.home-rotator-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #6B6B6B;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.home-rotator-toggle:hover {
+  color: #111;
+}
+
+/* With a mouse, hovering the line already holds it, so the button only appears
+   on hover, on keyboard focus, or while paused. Touch screens always show it. */
+@media (hover: hover) and (pointer: fine) {
+  .home-rotator-toggle {
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+
+  .home-intro-rotator:hover .home-rotator-toggle,
+  .home-rotator-toggle:focus-visible,
+  .home-rotator-toggle.is-paused {
+    opacity: 1;
+  }
+}
+
+/* Narrow: the phrase takes its own line, so the button joins the line above. */
+@media (max-width: 767px) {
+  .home-rotator-phrases {
+    display: grid;
+  }
+
+  .home-rotator-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+  }
 }
 
 /* Wordmarks sit in the sentence like words, at roughly text height. */

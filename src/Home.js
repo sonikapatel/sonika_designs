@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import SiteShell from "./SiteShell";
+import IntroRotator from "./IntroRotator";
 import HomeaseHouse from "./projects/homease/HomeaseHouse";
 import CoachBoCard from "./projects/criteria/CoachBoCard";
 import SquareSliderCard from "./projects/square/SquareSliderCard";
@@ -653,8 +654,9 @@ export default function Home() {
               Hello <span className="wave-emoji" role="img" aria-label="waving hand">👋🏼</span> I'm Sonika.
             </h1>
             <p className="home-intro-lead">
-              I'm an AI-native UX/UI designer who cares deeply about <strong>making genuinely valuable products for users</strong>. I bridge user research and product strategy to uncover the right problems and design thoughtful solutions. I've designed tools that help clinicians prescribe medications, small businesses get funding, credit unions experience intuitive software, and managers coach their teams.
+              I'm an AI-native UX/UI designer who cares deeply about <strong>making genuinely valuable products for users</strong>. I bridge user research and product strategy to uncover the right problems and design thoughtful solutions.
             </p>
+            <IntroRotator />
             <p className="home-intro-lead home-intro-current">
               Currently designing agentic deals intake platform at WWT.
             </p>
